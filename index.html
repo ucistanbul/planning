@@ -11,13 +11,106 @@
   import * as chronoModule from 'https://cdn.jsdelivr.net/npm/chrono-node/+esm';
   window.chrono = chronoModule;
 </script>
-<script type="importmap">{"imports": {"prosemirror-transform": "https://cdn.jsdelivr.net/npm/prosemirror-transform@1.12.2/dist/index.js", "w3c-keyname": "https://cdn.jsdelivr.net/npm/w3c-keyname@2.2.8/index.js", "prosemirror-view": "https://cdn.jsdelivr.net/npm/prosemirror-view@1.42.6/dist/index.js", "prosemirror-view/style/prosemirror.css": "https://cdn.jsdelivr.net/npm/prosemirror-view@1.42.6/style/prosemirror.css", "prosemirror-dropcursor": "https://cdn.jsdelivr.net/npm/prosemirror-dropcursor@1.8.4/dist/index.js", "prosemirror-state": "https://cdn.jsdelivr.net/npm/prosemirror-state@1.4.4/dist/index.js", "prosemirror-changeset": "https://cdn.jsdelivr.net/npm/prosemirror-changeset@2.4.4/dist/index.js", "prosemirror-schema-list": "https://cdn.jsdelivr.net/npm/prosemirror-schema-list@1.5.1/dist/index.js", "prosemirror-commands": "https://cdn.jsdelivr.net/npm/prosemirror-commands@1.7.2/dist/index.js", "prosemirror-gapcursor": "https://cdn.jsdelivr.net/npm/prosemirror-gapcursor@1.4.1/dist/index.js", "prosemirror-gapcursor/style/gapcursor.css": "https://cdn.jsdelivr.net/npm/prosemirror-gapcursor@1.4.1/style/gapcursor.css", "rope-sequence": "https://cdn.jsdelivr.net/npm/rope-sequence@1.3.4/dist/index.js", "prosemirror-tables": "https://cdn.jsdelivr.net/npm/prosemirror-tables@1.8.5/dist/index.js", "prosemirror-tables/style/tables.css": "https://cdn.jsdelivr.net/npm/prosemirror-tables@1.8.5/style/tables.css", "prosemirror-keymap": "https://cdn.jsdelivr.net/npm/prosemirror-keymap@1.2.3/dist/index.js", "prosemirror-model": "https://cdn.jsdelivr.net/npm/prosemirror-model@1.25.12/dist/index.js", "prosemirror-inputrules": "https://cdn.jsdelivr.net/npm/prosemirror-inputrules@1.5.1/dist/index.js", "prosemirror-history": "https://cdn.jsdelivr.net/npm/prosemirror-history@1.5.1/dist/index.js", "orderedmap": "https://cdn.jsdelivr.net/npm/orderedmap@2.1.1/dist/index.js", "linkifyjs": "https://cdn.jsdelivr.net/npm/linkifyjs@4.3.3/dist/linkify.mjs", "@tiptap/extension-link": "https://cdn.jsdelivr.net/npm/@tiptap/extension-link@3.31.3/dist/index.js", "@tiptap/extensions": "https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/index.js", "@tiptap/extensions/character-count": "https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/character-count/index.js", "@tiptap/extensions/drop-cursor": "https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/drop-cursor/index.js", "@tiptap/extensions/focus": "https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/focus/index.js", "@tiptap/extensions/gap-cursor": "https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/gap-cursor/index.js", "@tiptap/extensions/undo-redo": "https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/undo-redo/index.js", "@tiptap/extensions/placeholder": "https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/placeholder/index.js", "@tiptap/extensions/selection": "https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/selection/index.js", "@tiptap/extensions/trailing-node": "https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/trailing-node/index.js", "@tiptap/starter-kit": "https://cdn.jsdelivr.net/npm/@tiptap/starter-kit@3.31.3/dist/index.js", "@tiptap/pm/changeset": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/changeset/index.js", "@tiptap/pm/commands": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/commands/index.js", "@tiptap/pm/dropcursor": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/dropcursor/index.js", "@tiptap/pm/inputrules": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/inputrules/index.js", "@tiptap/pm/gapcursor": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/gapcursor/index.js", "@tiptap/pm/history": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/history/index.js", "@tiptap/pm/keymap": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/keymap/index.js", "@tiptap/pm/model": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/model/index.js", "@tiptap/pm/schema-list": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/schema-list/index.js", "@tiptap/pm/state": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/state/index.js", "@tiptap/pm/tables": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/tables/index.js", "@tiptap/pm/transform": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/transform/index.js", "@tiptap/pm/view": "https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/view/index.js", "@tiptap/extension-text": "https://cdn.jsdelivr.net/npm/@tiptap/extension-text@3.31.3/dist/index.js", "@tiptap/extension-italic": "https://cdn.jsdelivr.net/npm/@tiptap/extension-italic@3.31.3/dist/index.js", "@tiptap/extension-paragraph": "https://cdn.jsdelivr.net/npm/@tiptap/extension-paragraph@3.31.3/dist/index.js", "@tiptap/extension-bold": "https://cdn.jsdelivr.net/npm/@tiptap/extension-bold@3.31.3/dist/index.js", "@tiptap/extension-hard-break": "https://cdn.jsdelivr.net/npm/@tiptap/extension-hard-break@3.31.3/dist/index.js", "@tiptap/extension-document": "https://cdn.jsdelivr.net/npm/@tiptap/extension-document@3.31.3/dist/index.js", "@tiptap/extension-ordered-list": "https://cdn.jsdelivr.net/npm/@tiptap/extension-ordered-list@3.31.3/dist/index.js", "@tiptap/extension-list-item": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list-item@3.31.3/dist/index.js", "@tiptap/extension-gapcursor": "https://cdn.jsdelivr.net/npm/@tiptap/extension-gapcursor@3.31.3/dist/index.js", "@tiptap/extension-list-keymap": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list-keymap@3.31.3/dist/index.js", "@tiptap/extension-horizontal-rule": "https://cdn.jsdelivr.net/npm/@tiptap/extension-horizontal-rule@3.31.3/dist/index.js", "@tiptap/extension-list": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/index.js", "@tiptap/extension-list/bullet-list": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/bullet-list/index.js", "@tiptap/extension-list/item": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/item/index.js", "@tiptap/extension-list/keymap": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/keymap/index.js", "@tiptap/extension-list/kit": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/kit/index.js", "@tiptap/extension-list/ordered-list": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/ordered-list/index.js", "@tiptap/extension-list/task-item": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/task-item/index.js", "@tiptap/extension-list/task-list": "https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/task-list/index.js", "@tiptap/extension-code-block": "https://cdn.jsdelivr.net/npm/@tiptap/extension-code-block@3.31.3/dist/index.js", "@tiptap/extension-code": "https://cdn.jsdelivr.net/npm/@tiptap/extension-code@3.31.3/dist/index.js", "@tiptap/extension-bullet-list": "https://cdn.jsdelivr.net/npm/@tiptap/extension-bullet-list@3.31.3/dist/index.js", "@tiptap/extension-table": "https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/index.js", "@tiptap/extension-table/table": "https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/table/index.js", "@tiptap/extension-table/cell": "https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/cell/index.js", "@tiptap/extension-table/header": "https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/header/index.js", "@tiptap/extension-table/kit": "https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/kit/index.js", "@tiptap/extension-table/row": "https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/row/index.js", "@tiptap/extension-heading": "https://cdn.jsdelivr.net/npm/@tiptap/extension-heading@3.31.3/dist/index.js", "@tiptap/extension-dropcursor": "https://cdn.jsdelivr.net/npm/@tiptap/extension-dropcursor@3.31.3/dist/index.js", "@tiptap/extension-underline": "https://cdn.jsdelivr.net/npm/@tiptap/extension-underline@3.31.3/dist/index.js", "@tiptap/core": "https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/dist/index.js", "@tiptap/core/jsx-runtime": "https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/jsx-runtime/index.js", "@tiptap/core/jsx-dev-runtime": "https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/jsx-dev-runtime/index.js", "@tiptap/extension-strike": "https://cdn.jsdelivr.net/npm/@tiptap/extension-strike@3.31.3/dist/index.js", "@tiptap/extension-blockquote": "https://cdn.jsdelivr.net/npm/@tiptap/extension-blockquote@3.31.3/dist/index.js"}}
-</script>
+<script type="importmap">{"imports":{"prosemirror-transform":"https://cdn.jsdelivr.net/npm/prosemirror-transform@1.12.2/dist/index.js","w3c-keyname":"https://cdn.jsdelivr.net/npm/w3c-keyname@2.2.8/index.js","prosemirror-view":"https://cdn.jsdelivr.net/npm/prosemirror-view@1.42.6/dist/index.js","prosemirror-view/style/prosemirror.css":"https://cdn.jsdelivr.net/npm/prosemirror-view@1.42.6/style/prosemirror.css","prosemirror-dropcursor":"https://cdn.jsdelivr.net/npm/prosemirror-dropcursor@1.8.4/dist/index.js","prosemirror-state":"https://cdn.jsdelivr.net/npm/prosemirror-state@1.4.4/dist/index.js","prosemirror-changeset":"https://cdn.jsdelivr.net/npm/prosemirror-changeset@2.4.4/dist/index.js","prosemirror-schema-list":"https://cdn.jsdelivr.net/npm/prosemirror-schema-list@1.5.1/dist/index.js","prosemirror-commands":"https://cdn.jsdelivr.net/npm/prosemirror-commands@1.7.2/dist/index.js","prosemirror-gapcursor":"https://cdn.jsdelivr.net/npm/prosemirror-gapcursor@1.4.1/dist/index.js","prosemirror-gapcursor/style/gapcursor.css":"https://cdn.jsdelivr.net/npm/prosemirror-gapcursor@1.4.1/style/gapcursor.css","rope-sequence":"https://cdn.jsdelivr.net/npm/rope-sequence@1.3.4/dist/index.js","prosemirror-tables":"https://cdn.jsdelivr.net/npm/prosemirror-tables@1.8.5/dist/index.js","prosemirror-tables/style/tables.css":"https://cdn.jsdelivr.net/npm/prosemirror-tables@1.8.5/style/tables.css","prosemirror-keymap":"https://cdn.jsdelivr.net/npm/prosemirror-keymap@1.2.3/dist/index.js","prosemirror-model":"https://cdn.jsdelivr.net/npm/prosemirror-model@1.25.12/dist/index.js","prosemirror-inputrules":"https://cdn.jsdelivr.net/npm/prosemirror-inputrules@1.5.1/dist/index.js","prosemirror-history":"https://cdn.jsdelivr.net/npm/prosemirror-history@1.5.1/dist/index.js","orderedmap":"https://cdn.jsdelivr.net/npm/orderedmap@2.1.1/dist/index.js","linkifyjs":"https://cdn.jsdelivr.net/npm/linkifyjs@4.3.3/dist/linkify.mjs","@tiptap/extension-link":"https://cdn.jsdelivr.net/npm/@tiptap/extension-link@3.31.3/dist/index.js","@tiptap/extensions":"https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/index.js","@tiptap/extensions/character-count":"https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/character-count/index.js","@tiptap/extensions/drop-cursor":"https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/drop-cursor/index.js","@tiptap/extensions/focus":"https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/focus/index.js","@tiptap/extensions/gap-cursor":"https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/gap-cursor/index.js","@tiptap/extensions/undo-redo":"https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/undo-redo/index.js","@tiptap/extensions/placeholder":"https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/placeholder/index.js","@tiptap/extensions/selection":"https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/selection/index.js","@tiptap/extensions/trailing-node":"https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/trailing-node/index.js","@tiptap/starter-kit":"https://cdn.jsdelivr.net/npm/@tiptap/starter-kit@3.31.3/dist/index.js","@tiptap/pm/changeset":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/changeset/index.js","@tiptap/pm/commands":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/commands/index.js","@tiptap/pm/dropcursor":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/dropcursor/index.js","@tiptap/pm/inputrules":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/inputrules/index.js","@tiptap/pm/gapcursor":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/gapcursor/index.js","@tiptap/pm/history":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/history/index.js","@tiptap/pm/keymap":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/keymap/index.js","@tiptap/pm/model":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/model/index.js","@tiptap/pm/schema-list":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/schema-list/index.js","@tiptap/pm/state":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/state/index.js","@tiptap/pm/tables":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/tables/index.js","@tiptap/pm/transform":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/transform/index.js","@tiptap/pm/view":"https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/view/index.js","@tiptap/extension-text":"https://cdn.jsdelivr.net/npm/@tiptap/extension-text@3.31.3/dist/index.js","@tiptap/extension-italic":"https://cdn.jsdelivr.net/npm/@tiptap/extension-italic@3.31.3/dist/index.js","@tiptap/extension-paragraph":"https://cdn.jsdelivr.net/npm/@tiptap/extension-paragraph@3.31.3/dist/index.js","@tiptap/extension-bold":"https://cdn.jsdelivr.net/npm/@tiptap/extension-bold@3.31.3/dist/index.js","@tiptap/extension-hard-break":"https://cdn.jsdelivr.net/npm/@tiptap/extension-hard-break@3.31.3/dist/index.js","@tiptap/extension-document":"https://cdn.jsdelivr.net/npm/@tiptap/extension-document@3.31.3/dist/index.js","@tiptap/extension-ordered-list":"https://cdn.jsdelivr.net/npm/@tiptap/extension-ordered-list@3.31.3/dist/index.js","@tiptap/extension-list-item":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list-item@3.31.3/dist/index.js","@tiptap/extension-gapcursor":"https://cdn.jsdelivr.net/npm/@tiptap/extension-gapcursor@3.31.3/dist/index.js","@tiptap/extension-list-keymap":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list-keymap@3.31.3/dist/index.js","@tiptap/extension-horizontal-rule":"https://cdn.jsdelivr.net/npm/@tiptap/extension-horizontal-rule@3.31.3/dist/index.js","@tiptap/extension-list":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/index.js","@tiptap/extension-list/bullet-list":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/bullet-list/index.js","@tiptap/extension-list/item":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/item/index.js","@tiptap/extension-list/keymap":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/keymap/index.js","@tiptap/extension-list/kit":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/kit/index.js","@tiptap/extension-list/ordered-list":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/ordered-list/index.js","@tiptap/extension-list/task-item":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/task-item/index.js","@tiptap/extension-list/task-list":"https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/task-list/index.js","@tiptap/extension-code-block":"https://cdn.jsdelivr.net/npm/@tiptap/extension-code-block@3.31.3/dist/index.js","@tiptap/extension-code":"https://cdn.jsdelivr.net/npm/@tiptap/extension-code@3.31.3/dist/index.js","@tiptap/extension-bullet-list":"https://cdn.jsdelivr.net/npm/@tiptap/extension-bullet-list@3.31.3/dist/index.js","@tiptap/extension-table":"https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/index.js","@tiptap/extension-table/table":"https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/table/index.js","@tiptap/extension-table/cell":"https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/cell/index.js","@tiptap/extension-table/header":"https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/header/index.js","@tiptap/extension-table/kit":"https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/kit/index.js","@tiptap/extension-table/row":"https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/row/index.js","@tiptap/extension-heading":"https://cdn.jsdelivr.net/npm/@tiptap/extension-heading@3.31.3/dist/index.js","@tiptap/extension-dropcursor":"https://cdn.jsdelivr.net/npm/@tiptap/extension-dropcursor@3.31.3/dist/index.js","@tiptap/extension-underline":"https://cdn.jsdelivr.net/npm/@tiptap/extension-underline@3.31.3/dist/index.js","@tiptap/core":"https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/dist/index.js","@tiptap/core/jsx-runtime":"https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/jsx-runtime/index.js","@tiptap/core/jsx-dev-runtime":"https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/jsx-dev-runtime/index.js","@tiptap/extension-strike":"https://cdn.jsdelivr.net/npm/@tiptap/extension-strike@3.31.3/dist/index.js","@tiptap/extension-blockquote":"https://cdn.jsdelivr.net/npm/@tiptap/extension-blockquote@3.31.3/dist/index.js","@tiptap/extension-collaboration":"https://cdn.jsdelivr.net/npm/@tiptap/extension-collaboration@3.31.3/dist/index.js","@tiptap/y-tiptap":"https://cdn.jsdelivr.net/npm/@tiptap/y-tiptap@3.0.9/dist/y-tiptap.js","yjs":"https://cdn.jsdelivr.net/npm/yjs@13.6.33/dist/yjs.mjs","lib0/observable":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/observable.js","lib0/array":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/array.js","lib0/math":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/math.js","lib0/map":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/map.js","lib0/encoding":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/encoding.js","lib0/decoding":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/decoding.js","lib0/random":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/random.js","lib0/webcrypto":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/webcrypto.js","lib0/promise":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/promise.js","lib0/buffer":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/buffer.js","lib0/error":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/error.js","lib0/binary":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/binary.js","lib0/function":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/function.js","lib0/set":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/set.js","lib0/logging":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/logging.js","lib0/time":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/time.js","lib0/string":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/string.js","lib0/iterator":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/iterator.js","lib0/object":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/object.js","lib0/environment":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/environment.js","y-protocols/awareness":"https://cdn.jsdelivr.net/npm/y-protocols@1.0.7/awareness.js","lib0/mutex":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/mutex.js","lib0/diff":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/diff.js","lib0/dom":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/dom.js","lib0/eventloop":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/eventloop.js","lib0/hash/sha256":"https://cdn.jsdelivr.net/npm/lib0@0.2.119/hash/sha256.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/dist/jsx-runtime/jsx-runtime.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/dist/rolldown-runtime-D7D4PA-g.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/core@3.31.3/jsx-runtime/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-blockquote@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-bold@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-code-block@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-code@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-collaboration@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-document@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-hard-break@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-heading@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-horizontal-rule@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-italic@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-link@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-list@3.31.3/dist/rolldown-runtime-D7D4PA-g.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-paragraph@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-strike@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-table@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-text@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extension-underline@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/extensions@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/commands/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/dropcursor/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/gapcursor/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/history/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/keymap/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/model/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/schema-list/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/state/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/tables/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/transform/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/pm@3.31.3/dist/view/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/starter-kit@3.31.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@tiptap/y-tiptap@3.0.9/dist/y-tiptap.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/array.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/binary.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/buffer.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/conditions.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/decoding.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/diff.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/dom.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/encoding.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/environment.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/error.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/eventloop.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/function.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/hash/sha256.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/iterator.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/json.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/logging.common.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/logging.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/map.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/math.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/metric.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/mutex.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/number.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/object.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/observable.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/pair.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/prng.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/prng/Xoroshiro128plus.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/prng/Xorshift32.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/promise.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/random.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/schema.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/set.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/storage.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/string.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/symbol.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/time.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/trait/equality.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lib0@0.2.119/webcrypto.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/linkifyjs@4.3.3/dist/linkify.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/orderedmap@2.1.1/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-commands@1.7.2/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-dropcursor@1.8.4/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-gapcursor@1.4.1/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-history@1.5.1/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-keymap@1.2.3/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-model@1.25.12/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-schema-list@1.5.1/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-state@1.4.4/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-tables@1.8.5/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-transform@1.12.2/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/prosemirror-view@1.42.6/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/rope-sequence@1.3.4/dist/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/w3c-keyname@2.2.8/index.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/y-protocols@1.0.7/awareness.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/yjs@13.6.33/dist/yjs.mjs">
 <script type="module">
-  import { Editor, Node, Extension, InputRule, mergeAttributes } from '@tiptap/core';
+  import { Editor, Node, Extension, InputRule, mergeAttributes, getSchema, createDocument } from '@tiptap/core';
   import StarterKit from '@tiptap/starter-kit';
   import { TableKit } from '@tiptap/extension-table';
-  window.TiptapCore = { Editor, StarterKit, TableKit, Node, Extension, InputRule, mergeAttributes };
+  import Collaboration from '@tiptap/extension-collaboration';
+  import * as Y from 'yjs';
+  import { prosemirrorToYXmlFragment, ySyncPluginKey } from '@tiptap/y-tiptap';
+  window.TiptapCore = { Editor, StarterKit, TableKit, Node, Extension, InputRule, mergeAttributes, getSchema, createDocument, Collaboration, Y, prosemirrorToYXmlFragment, ySyncPluginKey };
 </script>
 <script src="config.js"></script>
 <style>
@@ -137,6 +230,7 @@
   .page-body .ProseMirror{font-size:14px;outline:none;line-height:1.6;min-height:200px;padding:14px;}
   .page-body .ProseMirror p{margin:0 0 0.6em;}
   .page-body .ProseMirror p:last-child{margin-bottom:0;}
+  .page-body.is-loading{opacity:.55;min-height:120px;}
   .page-body .ProseMirror table{border-collapse:collapse;table-layout:fixed;width:100%;margin:8px 0;}
   .page-body .ProseMirror a:not(.task-link){color:var(--accent);text-decoration:underline;cursor:text;}
   .page-body .ProseMirror table td, .page-body .ProseMirror table th{border:1px solid var(--border);padding:6px 8px;vertical-align:top;position:relative;min-width:25px;}
@@ -423,8 +517,15 @@
         <div class="page-detail-layout">
           <div class="page-main">
             <input class="page-title-input" id="pageTitleInput" placeholder="Untitled page">
+            <div id="pageSyncRow" style="display:flex;align-items:center;gap:8px;min-height:18px;margin:0 0 6px;font-size:12px;">
+              <span id="pageSyncStatus" style="color:var(--muted);"></span>
+              <button id="pageSyncRetry" class="hidden" style="background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:12px;padding:0;">Try again</button>
+            </div>
+            <div id="pageCollabWarn" class="hidden" style="background:#FFF4DC;color:#7A5200;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;margin-bottom:10px;">
+              <strong>Live collaboration isn't switched on yet.</strong> Until the one-time setup step in Supabase is run (the file <code>supabase-collab.sql</code>), pages save the old way: if two people edit the same page at once, the last save wins.
+            </div>
             <div id="pageLockedBanner" class="hidden" style="background:#FCE8E6;color:#8A2E22;padding:12px 14px;border-radius:8px;font-size:13px;line-height:1.5;margin-bottom:10px;">
-              <strong>This page is view-only for now.</strong> It contains a table and/or task links, which the editor rebuild doesn't support yet — shown below exactly as saved, so nothing is at risk. Editing unlocks automatically once that support is back (coming very soon). Nothing on this page has been changed or lost.
+              <strong>This page is view-only.</strong> It contains an older-style table that the current editor can't open safely, so it is shown here exactly as it was saved. Nothing on this page has been changed or lost.
             </div>
             <div id="pageBodyReadOnly" class="page-body hidden" style="padding:14px;"></div>
             <div class="page-toolbar" id="pageToolbar">
@@ -672,7 +773,7 @@
 
 <script>
 // ====== BUILD VERSION — bumped every time a new file is shipped ======
-const APP_VERSION = "2026-10-03.9-sidebar-fix";
+const APP_VERSION = "2026-10-08.1-live-collab";
 { const tag = document.getElementById('versionTag'); if(tag) tag.textContent = 'v' + APP_VERSION;
   const tag2 = document.getElementById('versionTagSidebar'); if(tag2) tag2.textContent = 'v' + APP_VERSION; }
 // Connection settings now live in config.js (a separate file) so they survive
@@ -963,7 +1064,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
       const { html, changed } = sanitizePageBodyHtml(p.body);
       if(changed){
         p.body = html;
-        sb.from('pages').update({ body: html }).eq('id', p.id); // fire-and-forget self-heal
+        dbFire(sb.from('pages').update({ body: html }).eq('id', p.id)); // background self-heal
       }
     });
   }
@@ -976,7 +1077,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     const last = lastLoggedEdit[pageId] || 0;
     if(now - last < 45*1000) return; // only log once per 45s of continuous editing — frequent enough to feel real, not spammy per-keystroke
     lastLoggedEdit[pageId] = now;
-    sb.from('page_activity').insert({ page_id: pageId, actor: myName, action: 'edited this page' });
+    dbFire(sb.from('page_activity').insert({ page_id: pageId, actor: myName, action: 'edited this page' }));
   }
 
   $('newPageBtn').addEventListener('click', async ()=>{
@@ -1073,6 +1174,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     $('pageDetailView').classList.add('hidden');
     $('pagesListView').classList.remove('hidden');
     if(markerCheckInterval){ clearInterval(markerCheckInterval); markerCheckInterval = null; }
+    teardownCollab(); // sends any last keystrokes, then closes the live editor
   });
   $('pageDeleteBtn').addEventListener('click', async ()=>{
     if(!selectedPageId) return;
@@ -1121,29 +1223,33 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     if(currentPageLocked){
       $('pageBodyReadOnly').innerHTML = p.body || '';
       $('pageOutlineBlock').classList.add('hidden'); // avoid showing a stale outline from whatever page was open before
+      $('pageCollabWarn').classList.add('hidden');
+      setCollabStatus('none');
+      teardownCollab(); // a locked page never gets an editor
       return; // never touch the TipTap editor for locked content — it must never see this HTML at all
     }
 
-    const editor = ensureTiptapEditor();
-    if((force || !editor.isFocused) && editor.getHTML() !== (p.body||'')){
-      editor.commands.setContent(p.body || '', false);
-      establishTaskLinkBaseline();
-      refreshTaskLinkAppearance();
-      renderPageOutline();
-    }
+    if(collabAvailable === false){ syncLegacyBody(p, force); return; } // old behaviour: the one-time database setup hasn't been run yet
+    if(collab && collab.pageId === p.id) return; // the shared document owns the page text — never overwrite it from the saved copy
+    if(force) openCollabEditor(p.id); // explicit navigation to a page: open the live editor (loads asynchronously)
   }
 
   let pageSaveTimer;
   function savePage(){
     if(currentPageLocked) return; // absolute guard — a locked page must never be written back
+    if(collab){ // live editing: the page text syncs as merged changes; only the title and the readable copy are written here
+      collab.title = $('pageTitleInput').value; collab.titleDirty = true; collab.localDirty = true;
+      scheduleBodyCacheWrite(collab, 600);
+      return;
+    }
     clearTimeout(pageSaveTimer);
     pageSaveTimer = setTimeout(async ()=>{
       if(currentPageLocked) return;
-      await sb.from('pages').update({
-        title: $('pageTitleInput').value,
-        body: tiptapEditor ? tiptapEditor.getHTML() : '',
-        updated_by: myName, updated_at: new Date().toISOString()
-      }).eq('id', selectedPageId);
+      const patch = { title: $('pageTitleInput').value, updated_by: myName, updated_at: new Date().toISOString() };
+      // Only ever write the body when there is a real editor to read it from — never an empty placeholder
+      // (a page that is still loading must not have its saved text blanked).
+      if(tiptapEditor && !tiptapEditor.isDestroyed) patch.body = tiptapEditor.getHTML();
+      await sb.from('pages').update(patch).eq('id', selectedPageId);
       logPageEdit(selectedPageId);
     }, 600);
   }
@@ -1154,11 +1260,9 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     // the removal and its realtime echo will silently restore the old content.
     if(currentPageLocked) return; // absolute guard — a locked page must never be written back
     clearTimeout(pageSaveTimer);
-    await sb.from('pages').update({
-      title: $('pageTitleInput').value,
-      body: tiptapEditor ? tiptapEditor.getHTML() : '',
-      updated_by: myName, updated_at: new Date().toISOString()
-    }).eq('id', selectedPageId);
+    const patch = { title: $('pageTitleInput').value, updated_by: myName, updated_at: new Date().toISOString() };
+    if(tiptapEditor && !tiptapEditor.isDestroyed && !collab) patch.body = tiptapEditor.getHTML();
+    await sb.from('pages').update(patch).eq('id', selectedPageId);
   }
   $('pageTitleInput').addEventListener('input', savePage);
   const pageBodyEl = $('pageBody');
@@ -1295,33 +1399,363 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     knownTaskLinkIds.forEach(id=>{
       if(!current.has(id)){
         const existing = todos.find(x=>x.id===id);
-        if(existing && existing.page_id) sb.from('page_activity').insert({ page_id: existing.page_id, actor: myName, action: `removed the task "${existing.text}"` });
-        sb.from('todos').delete().eq('id', id);
+        if(existing && existing.page_id) dbFire(sb.from('page_activity').insert({ page_id: existing.page_id, actor: myName, action: `removed the task "${existing.text}"` }));
+        dbFire(sb.from('todos').delete().eq('id', id));
       }
     });
     knownTaskLinkIds = current;
   }
+  // ===================================================================================================
+  // LIVE COLLABORATION — merge everyone's edits instead of replacing the whole page on every save.
+  //
+  // Each open page has its own shared document (a Yjs doc). Every local edit becomes a small "change" row
+  // in page_updates, and every open copy of the page applies everyone else's rows. Because changes are
+  // MERGED rather than overwritten, two people typing at once — or a tab that slept through someone
+  // else's edits — can never wipe each other out.
+  //
+  // pages.body is kept as a readable copy only (page-list previews, history). Once a page has been opened
+  // this way, pages.body is never read back into the editor.
+  //
+  // If the page_updates table doesn't exist yet (the one-time SQL step hasn't been run), everything falls
+  // back to the old save-the-whole-page behaviour and a notice explains why.
+  // ===================================================================================================
+  // The database library only SENDS a request when the call is awaited (or .then() is attached). A bare
+  // `sb.from(...).insert(...)` statement builds the request and silently never sends it. Use this for
+  // "send it and carry on" calls so they actually go out — and so a failure is noticed instead of invisible.
+  function dbFire(query){
+    return Promise.resolve(query)
+      .then(res => { if(res && res.error) console.warn('background save failed:', res.error.message || res.error); return res; })
+      .catch(e => { console.warn('background save failed:', e); });
+  }
+  const COLLAB_FLUSH_MS = 300;     // gather a burst of keystrokes into one change row
+  const COLLAB_POLL_MS  = 20000;   // safety net: also look for missed changes every so often
+  let collabAvailable = null;      // null = not checked yet · true = live · false = table missing (old behaviour)
+  let collab = null;               // state for the page that is open right now
+  let collabOpenSeq = 0;           // lets a slow open notice the user already moved on
+
+  function u8ToB64(u8){
+    let s = '';
+    for(let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  function b64ToU8(b64){
+    const s = atob(b64), u8 = new Uint8Array(s.length);
+    for(let i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+    return u8;
+  }
+  function isMissingTableError(error){
+    if(!error) return false;
+    const msg = `${error.message||''} ${error.code||''} ${error.details||''}`.toLowerCase();
+    return msg.includes('page_updates') && (msg.includes('schema cache') || msg.includes('does not exist') || msg.includes('could not find') || msg.includes('42p01') || msg.includes('pgrst205'));
+  }
+  function setCollabStatus(state){
+    const el = $('pageSyncStatus');
+    if(!el) return;
+    pageBodyEl.classList.toggle('is-loading', state === 'loading');
+    $('pageSyncRetry').classList.toggle('hidden', state !== 'error');
+    el.textContent = {
+      loading: 'Loading…',
+      live: '● Live',
+      offline: '⚠ Offline — your changes are kept here and will sync when you reconnect',
+      error: "Couldn't load this page's shared data.",
+    }[state] || '';
+    el.style.color = (state === 'offline' || state === 'error') ? 'var(--danger)' : 'var(--muted)';
+  }
+
+  // The content extensions are shared by the live editor, the old-style editor, and the one-time conversion
+  // (which needs the exact same schema), so they're built in one place.
+  function buildContentExtensions(forCollab){
+    const { StarterKit, TableKit } = window.TiptapCore;
+    const starter = { link: { openOnClick: false, autolink: true } }; // plain click places the cursor; Cmd/Ctrl+click opens (editorHandleClick)
+    if(forCollab) starter.undoRedo = false; // the collaboration extension brings its own undo/redo, which only undoes YOUR edits
+    return [ StarterKit.configure(starter), TableKit.configure({ table: { resizable: true } }), buildTaskLinkExtension() ];
+  }
+  function editorHandleClick(view, pos, event){
+    if(!(event.metaKey || event.ctrlKey) || !tiptapEditor) return false;
+    const attrs = tiptapEditor.getAttributes('link');
+    if(attrs && attrs.href){ window.open(attrs.href, '_blank', 'noopener'); return true; }
+    return false;
+  }
+
+  // Fetches change rows in order, in pages of 1000 (the server's per-request cap), so a long-lived page can
+  // never silently load only part of its history.
+  async function fetchPageUpdates(pageId, afterId){
+    const out = [];
+    let last = afterId || 0;
+    for(;;){
+      const { data, error } = await sb.from('page_updates').select('*').eq('page_id', pageId).gt('id', last).order('id', { ascending: true }).limit(1000);
+      if(error) return { rows: out, error };
+      out.push(...(data || []));
+      if(!data || data.length < 1000) break;
+      last = data[data.length - 1].id;
+    }
+    return { rows: out, error: null };
+  }
+
+  // One-time conversion: the first time a page is opened under live editing, its saved text becomes the
+  // starting point of the shared document. The database allows exactly ONE such "seed" row per page, so if
+  // two people open an old page in the same instant, one wins and the other simply loads the winner's —
+  // the text can never be duplicated. The page's original HTML is kept untouched on the seed row.
+  async function seedPageFromSavedText(pageId){
+    const { data, error } = await sb.from('pages').select('body').eq('id', pageId);
+    if(error) return 'error';
+    const body = (data && data[0] && data[0].body) || '';
+    const { Y, getSchema, createDocument, prosemirrorToYXmlFragment } = window.TiptapCore;
+    const pmDoc = createDocument(body, getSchema(buildContentExtensions(true)));
+    const seedDoc = new Y.Doc();
+    prosemirrorToYXmlFragment(pmDoc, seedDoc.getXmlFragment('default'));
+    const update = Y.encodeStateAsUpdate(seedDoc);
+    seedDoc.destroy();
+    const { error: insErr } = await sb.from('page_updates').insert({ page_id: pageId, update_b64: u8ToB64(update), client_id: 'seed', is_seed: true, legacy_html: body });
+    if(insErr && insErr.code !== '23505') return 'error'; // 23505 = someone else converted it first, which is fine
+    return insErr ? 'lost-race' : 'seeded';
+  }
+
+  // Housekeeping: a page that has collected a lot of tiny change rows gets them merged into one. The merged
+  // copy is stored FIRST, and only then are the old rows removed (the one-time seed row is always kept).
+  async function compactPageUpdates(pageId, rows){
+    try{
+      const { Y } = window.TiptapCore;
+      const maxId = rows[rows.length - 1].id;
+      const merged = Y.mergeUpdates(rows.map(r => b64ToU8(r.update_b64)));
+      const ins = await sb.from('page_updates').insert({ page_id: pageId, update_b64: u8ToB64(merged), client_id: 'compaction' });
+      if(ins.error) return;
+      await sb.from('page_updates').delete().eq('page_id', pageId).eq('is_seed', false).lte('id', maxId);
+    }catch(e){ console.warn('page history tidy-up skipped', e); }
+  }
+
+  async function openCollabEditor(pageId){
+    const mySeq = ++collabOpenSeq;
+    await teardownCollab();
+    if(mySeq !== collabOpenSeq) return;
+    $('pageCollabWarn').classList.add('hidden');
+    setCollabStatus('loading');
+
+    let { rows, error } = await fetchPageUpdates(pageId, 0);
+    if(mySeq !== collabOpenSeq) return;
+    if(error){
+      if(isMissingTableError(error)){
+        collabAvailable = false;
+        setCollabStatus('none');
+        $('pageCollabWarn').classList.remove('hidden');
+        const p = pages.find(x => x.id === pageId);
+        if(p) syncLegacyBody(p, true);
+      } else {
+        setCollabStatus('error'); // a temporary problem — never fall back to the old way and risk overwriting
+      }
+      return;
+    }
+    collabAvailable = true;
+
+    if(rows.length === 0){
+      const seeded = await seedPageFromSavedText(pageId);
+      if(mySeq !== collabOpenSeq) return;
+      if(seeded === 'error'){ setCollabStatus('error'); return; }
+      ({ rows, error } = await fetchPageUpdates(pageId, 0));
+      if(mySeq !== collabOpenSeq) return;
+      if(error || rows.length === 0){ setCollabStatus('error'); return; }
+    }
+
+    const { Y, Editor, Collaboration } = window.TiptapCore;
+    const ydoc = new Y.Doc();
+    let lastSeenId = 0;
+    for(const r of rows){
+      try{ Y.applyUpdate(ydoc, b64ToU8(r.update_b64), 'remote'); }catch(e){ console.warn('skipped an unreadable change row', r.id, e); }
+      if(r.id > lastSeenId) lastSeenId = r.id;
+    }
+    // Each open gets its own id, so changes this same tab wrote during an EARLIER open of the page are
+    // correctly re-applied rather than skipped as "mine".
+    const c = {
+      pageId, ydoc, clientId: crypto.randomUUID(), lastSeenId,
+      pending: [], flushing: null, retryDelay: 1000,
+      pulling: false, pullAgain: false, applyingRemote: false,
+      localDirty: false, title: '', titleDirty: false,
+      editor: null, channel: null, flushTimer: null, bodyTimer: null, pollTimer: null,
+    };
+    collab = c;
+
+    // Persist every LOCAL change. Registered BEFORE the editor exists so nothing it does while starting up is missed.
+    ydoc.on('update', (update, origin) => {
+      if(origin === 'remote') return;
+      c.pending.push(update);
+      clearTimeout(c.flushTimer);
+      c.flushTimer = setTimeout(() => flushCollab(c), COLLAB_FLUSH_MS);
+    });
+
+    const editor = new Editor({
+      element: pageBodyEl,
+      extensions: [ ...buildContentExtensions(true), Collaboration.configure({ document: ydoc }), buildAppShortcutsExtension() ],
+      onUpdate: ({ transaction }) => handleCollabEditorUpdate(c, transaction),
+      editorProps: { handleClick: editorHandleClick },
+    });
+    c.editor = editor;
+    tiptapEditor = editor;
+    editor.on('selectionUpdate', updateFormatSelectFromEditor);
+    editor.on('transaction', updateFormatSelectFromEditor);
+    establishTaskLinkBaseline();
+    refreshTaskLinkAppearance();
+    renderPageOutline();
+    setCollabStatus('live');
+
+    // Live notifications, plus catch-up whenever the tab wakes, comes back online, or just every so often —
+    // so a tab that slept (Safari does this) simply catches up on what it missed instead of going stale.
+    c.channel = sb.channel('page-updates-' + c.clientId)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'page_updates', filter: 'page_id=eq.' + pageId }, () => pullCollabUpdates(c))
+      .subscribe();
+    c.pollTimer = setInterval(() => pullCollabUpdates(c), COLLAB_POLL_MS);
+    c.onVisible = () => { if(document.visibilityState === 'visible') pullCollabUpdates(c); else flushCollab(c); };
+    c.onWake = () => pullCollabUpdates(c);
+    c.onHide = () => flushCollab(c);
+    document.addEventListener('visibilitychange', c.onVisible);
+    window.addEventListener('focus', c.onWake);
+    window.addEventListener('online', c.onWake);
+    window.addEventListener('pagehide', c.onHide);
+
+    pullCollabUpdates(c); // closes any gap between the initial load and the live subscription starting
+    if(rows.length > (window.__compactAt || 200)) compactPageUpdates(pageId, rows);
+  }
+
+  // Sends this tab's waiting changes as ONE row. If the network is down the changes stay queued and are
+  // retried with a growing delay — nothing is dropped. (final=true is the last attempt while closing the page.)
+  function flushCollab(c, final){
+    if(!c) return Promise.resolve();
+    if(c.flushing) return final ? c.flushing.then(() => flushCollab(c, true)) : c.flushing;
+    if(c.pending.length === 0) return Promise.resolve();
+    const batch = c.pending;
+    c.pending = [];
+    c.flushing = (async () => {
+      let ok = false;
+      try{
+        const { Y } = window.TiptapCore;
+        const merged = batch.length === 1 ? batch[0] : Y.mergeUpdates(batch);
+        const { error } = await sb.from('page_updates').insert({ page_id: c.pageId, update_b64: u8ToB64(merged), client_id: c.clientId });
+        ok = !error;
+      }catch(e){ ok = false; }
+      c.flushing = null;
+      if(ok){
+        c.retryDelay = 1000;
+        if(collab === c) setCollabStatus('live');
+        if(c.pending.length && !final){ clearTimeout(c.flushTimer); c.flushTimer = setTimeout(() => flushCollab(c), COLLAB_FLUSH_MS); }
+      } else {
+        c.pending = batch.concat(c.pending);
+        if(!final){
+          c.retryDelay = Math.min((c.retryDelay || 1000) * 2, 15000);
+          if(collab === c) setCollabStatus('offline');
+          clearTimeout(c.flushTimer);
+          c.flushTimer = setTimeout(() => flushCollab(c), c.retryDelay);
+        }
+      }
+    })();
+    return c.flushing;
+  }
+
+  // Fetches and applies everyone else's changes made since the last one we saw.
+  async function pullCollabUpdates(c){
+    if(!c || collab !== c) return;
+    if(c.pulling){ c.pullAgain = true; return; }
+    c.pulling = true;
+    try{
+      const { Y } = window.TiptapCore;
+      do{
+        c.pullAgain = false;
+        const { rows, error } = await fetchPageUpdates(c.pageId, c.lastSeenId);
+        if(collab !== c) return;
+        if(error){ setCollabStatus('offline'); break; }
+        if(!c.pending.length && !c.flushing) setCollabStatus('live');
+        for(const r of rows){
+          if(r.id > c.lastSeenId) c.lastSeenId = r.id;
+          if(r.client_id === c.clientId) continue; // our own change — already in our document
+          c.applyingRemote = true;
+          try{ Y.applyUpdate(c.ydoc, b64ToU8(r.update_b64), 'remote'); }
+          catch(e){ console.warn('could not apply a change row', r.id, e); }
+          finally{ c.applyingRemote = false; }
+        }
+      } while(c.pullAgain && collab === c);
+    } finally { c.pulling = false; }
+  }
+
+  // Runs on every document change. Changes that arrived from the sync layer (someone else's edits, or the
+  // initial render) must NOT trigger local side effects like logging "edited this page" or deleting tasks —
+  // only genuine local actions (typing, formatting, undo/redo) do.
+  function handleCollabEditorUpdate(c, transaction){
+    if(collab !== c) return;
+    const { ySyncPluginKey } = window.TiptapCore;
+    const meta = transaction && transaction.getMeta(ySyncPluginKey);
+    const fromSync = !!(meta && meta.isChangeOrigin && !meta.isUndoRedoOperation);
+    if(fromSync || c.applyingRemote){
+      establishTaskLinkBaseline();
+      refreshTaskLinkAppearance();
+      renderPageOutline();
+      return;
+    }
+    c.localDirty = true;
+    syncTaskLinkDeletions();
+    renderPageOutline();
+    logPageEdit(c.pageId);
+    scheduleBodyCacheWrite(c);
+  }
+
+  // Keeps pages.body (a plain readable copy) and the title current. Only the person who actually edited writes.
+  function scheduleBodyCacheWrite(c, delay){
+    clearTimeout(c.bodyTimer);
+    c.bodyTimer = setTimeout(() => writeBodyCache(c), delay || 1500);
+  }
+  async function writeBodyCache(c){
+    if(!c || !c.editor || c.editor.isDestroyed || !c.localDirty) return;
+    c.localDirty = false;
+    const html = c.editor.getHTML();
+    const patch = { body: html, updated_by: myName, updated_at: new Date().toISOString() };
+    if(c.titleDirty){ patch.title = c.title; c.titleDirty = false; }
+    const p = pages.find(x => x.id === c.pageId);
+    if(p && p.body === html && (patch.title === undefined || p.title === patch.title)) return;
+    await sb.from('pages').update(patch).eq('id', c.pageId);
+  }
+
+  // Closing a page: stop listening, send anything still waiting (so the last keystrokes are never lost),
+  // refresh the readable copy, then dispose of the editor.
+  async function teardownCollab(){
+    const c = collab;
+    if(!c) return;
+    collab = null;
+    clearTimeout(c.flushTimer); clearTimeout(c.bodyTimer); clearInterval(c.pollTimer);
+    document.removeEventListener('visibilitychange', c.onVisible);
+    window.removeEventListener('focus', c.onWake);
+    window.removeEventListener('online', c.onWake);
+    window.removeEventListener('pagehide', c.onHide);
+    try{ if(c.channel) sb.removeChannel(c.channel); }catch(e){}
+    try{ for(let i = 0; i < 3 && (c.pending.length || c.flushing); i++) await flushCollab(c, true); }catch(e){}
+    try{ await writeBodyCache(c); }catch(e){}
+    try{ c.editor.destroy(); }catch(e){}
+    try{ c.ydoc.destroy(); }catch(e){}
+    if(tiptapEditor === c.editor) tiptapEditor = null;
+    pageBodyEl.innerHTML = '';
+    $('pageOutlineBlock').classList.add('hidden');
+  }
+  window.addEventListener('beforeunload', (e) => {
+    const c = collab;
+    if(c && (c.pending.length || c.flushing)){ flushCollab(c); e.preventDefault(); e.returnValue = ''; }
+  });
+  $('pageSyncRetry').addEventListener('click', () => { if(selectedPageId) openCollabEditor(selectedPageId); });
+
+  // The old behaviour (used only when the page_updates table doesn't exist yet): one editor, whole page saved each time.
+  function syncLegacyBody(p, force){
+    const editor = ensureTiptapEditor();
+    if((force || !editor.isFocused) && editor.getHTML() !== (p.body||'')){
+      editor.commands.setContent(p.body || '', false);
+      establishTaskLinkBaseline();
+      refreshTaskLinkAppearance();
+      renderPageOutline();
+    }
+  }
   function ensureTiptapEditor(){
-    if(tiptapEditor) return tiptapEditor;
-    const { Editor, StarterKit, TableKit } = window.TiptapCore;
+    if(tiptapEditor && !tiptapEditor.isDestroyed) return tiptapEditor;
+    const { Editor } = window.TiptapCore;
     tiptapEditor = new Editor({
       element: pageBodyEl,
-      extensions: [
-        StarterKit.configure({ link: { openOnClick: false, autolink: true } }), // normal click should place the cursor, not navigate away - handled manually below
-        TableKit.configure({ table: { resizable: true } }),
-        buildTaskLinkExtension(),
-        buildAppShortcutsExtension(),
-      ],
+      extensions: [ ...buildContentExtensions(false), buildAppShortcutsExtension() ],
       content: '',
       onUpdate: () => { savePage(); syncTaskLinkDeletions(); renderPageOutline(); },
-      editorProps: {
-        handleClick: (view, pos, event) => {
-          if(!(event.metaKey || event.ctrlKey)) return false;
-          const attrs = tiptapEditor.getAttributes('link');
-          if(attrs && attrs.href){ window.open(attrs.href, '_blank', 'noopener'); return true; }
-          return false;
-        },
-      },
+      editorProps: { handleClick: editorHandleClick },
     });
     tiptapEditor.on('selectionUpdate', updateFormatSelectFromEditor);
     tiptapEditor.on('transaction', updateFormatSelectFromEditor);
@@ -1890,7 +2324,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     row.querySelector('.text').innerHTML = linkify(t.text);
     function logTaskActivity(message){
       if(!t.page_id) return; // only tasks linked to a page have history to log to
-      sb.from('page_activity').insert({ page_id: t.page_id, actor: myName, action: message });
+      dbFire(sb.from('page_activity').insert({ page_id: t.page_id, actor: myName, action: message }));
     }
     row.querySelector('.check').addEventListener('click', async (e)=>{
       e.stopPropagation();
