@@ -244,6 +244,13 @@
   .page-body ul, .page-body ol{padding-left:22px;margin:6px 0;}
   .page-body li{min-height:1.6em;}
   .page-body ul + ul, .page-body ul + ol, .page-body ol + ul, .page-body ol + ol{margin-top:14px;}
+  /* Outline-style numbering by indent level: 1. > A. > i. > a. (display only; the saved content is unchanged) */
+  .page-body ol{padding-left:28px;list-style-type:decimal;}
+  .page-body ol ol{list-style-type:upper-alpha;}
+  .page-body ol ol ol{list-style-type:lower-roman;}
+  .page-body ol ol ol ol{list-style-type:lower-alpha;}
+  .page-body ol ol ol ol ol{list-style-type:decimal;}
+  .page-body ol ol ol ol ol ol{list-style-type:upper-alpha;}
   .page-body a{color:var(--accent);cursor:pointer;}
   .task-link{color:var(--task);text-decoration:underline;text-decoration-color:var(--task-soft);cursor:pointer;user-select:none;}
   .task-link.done{color:var(--muted);text-decoration:line-through;opacity:0.65;}
@@ -774,7 +781,7 @@
 
 <script>
 // ====== BUILD VERSION — bumped every time a new file is shipped ======
-const APP_VERSION = "2026-12-08.1-outline";
+const APP_VERSION = "2026-12-08.2-list-levels";
 { const tag = document.getElementById('versionTag'); if(tag) tag.textContent = 'v' + APP_VERSION;
   const tag2 = document.getElementById('versionTagSidebar'); if(tag2) tag2.textContent = 'v' + APP_VERSION; }
 // Connection settings now live in config.js (a separate file) so they survive
