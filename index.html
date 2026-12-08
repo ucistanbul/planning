@@ -254,7 +254,8 @@
   #pageOutlineBlock{background:var(--surface);border-radius:8px;padding:2px;}
   .outline-item{font-size:13px;padding:5px 8px;border-radius:6px;cursor:pointer;color:var(--ink);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .outline-item:hover{background:var(--bg);}
-  .outline-item.outline-h3{padding-left:20px;font-size:12px;color:var(--muted);}
+  .outline-item.outline-h3{padding-left:24px;font-size:12px;color:var(--muted);}
+  .outline-item .outline-num{display:inline-block;min-width:20px;margin-right:4px;color:var(--muted);font-variant-numeric:tabular-nums;}
   .theme-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:14px;}
   .theme-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;font-family:inherit;text-align:left;}
   .theme-card.selected{border-color:var(--accent);}
@@ -773,7 +774,7 @@
 
 <script>
 // ====== BUILD VERSION — bumped every time a new file is shipped ======
-const APP_VERSION = "2026-10-08.1-live-collab";
+const APP_VERSION = "2026-12-08.1-outline";
 { const tag = document.getElementById('versionTag'); if(tag) tag.textContent = 'v' + APP_VERSION;
   const tag2 = document.getElementById('versionTagSidebar'); if(tag2) tag2.textContent = 'v' + APP_VERSION; }
 // Connection settings now live in config.js (a separate file) so they survive
@@ -1364,15 +1365,28 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     if(headings.length === 0){ block.classList.add('hidden'); return; }
     block.classList.remove('hidden');
     box.innerHTML = '';
-    headings.forEach(el=>{
+    let n = 0, sub = 0;
+    const letter = i => { let t=''; i++; while(i>0){ const r=(i-1)%26; t=String.fromCharCode(65+r)+t; i=Math.floor((i-1)/26);} return t; };
+    headings.forEach((el, idx)=>{
+      let label;
+      if(el.tagName.toLowerCase() === 'h2'){ n++; sub = 0; label = n + '.'; }
+      else { label = letter(sub) + '.'; sub++; }
       const item = document.createElement('div');
       item.className = 'outline-item outline-' + el.tagName.toLowerCase();
-      item.textContent = el.textContent || '(untitled)';
-      item.title = item.textContent;
+      const num = document.createElement('span');
+      num.className = 'outline-num';
+      num.textContent = label;
+      const txt = document.createElement('span');
+      txt.textContent = el.textContent || '(untitled)';
+      item.appendChild(num); item.appendChild(txt);
+      item.title = label + ' ' + txt.textContent;
       item.addEventListener('click', ()=>{
-        el.scrollIntoView({behavior:'smooth', block:'center'});
-        el.classList.add('flash-highlight');
-        setTimeout(()=>el.classList.remove('flash-highlight'), 1600);
+        // Resolve the heading at click time: the editor re-renders nodes, so a saved reference goes stale.
+        const target = pageBodyEl.querySelectorAll('.ProseMirror h2, .ProseMirror h3')[idx];
+        if(!target) return;
+        target.scrollIntoView({behavior:'smooth', block:'center'});
+        // Web Animations API highlights without touching the editor's DOM attributes.
+        try{ target.animate([{backgroundColor:'rgba(255,214,102,.75)'},{backgroundColor:'rgba(255,214,102,0)'}],{duration:1600,easing:'ease-out'}); }catch(e){}
       });
       box.appendChild(item);
     });
