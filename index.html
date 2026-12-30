@@ -421,6 +421,7 @@
   .month-day-layout{display:flex;flex-direction:column;gap:20px;}
   .month-pane{width:100%;}
   .day-pane{width:100%;}
+  .day-panel .up-row{margin-bottom:6px;} .day-add{display:flex;gap:6px;margin-top:10px;} .day-add input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--border,#ddd);border-radius:8px;font:inherit;} .day-add .btn-sm{width:auto;}
   .day-pane-title{font-family:'Manrope',sans-serif;font-size:16px;margin-bottom:10px;}
   .months-triple-wrap{max-height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:20px;padding-right:4px;}
   .cal-head-mini{font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;text-align:center;margin-bottom:6px;color:var(--muted);}
@@ -715,7 +716,8 @@
             <div class="months-triple-wrap" id="monthsTripleWrap"></div>
           </div>
           <div class="day-pane">
-            <div class="day-pane-title">Agenda</div>
+            <div id="dayPanel" class="day-panel"></div>
+            <div class="day-pane-title" style="margin-top:18px;font-size:14px;color:var(--muted);">All scheduled tasks</div>
             <div id="calList"></div>
           </div>
         </div>
@@ -878,7 +880,7 @@
 
 <script>
 // ====== BUILD VERSION — bumped every time a new file is shipped ======
-const APP_VERSION = "2026-12-30.2-schedule-trash";
+const APP_VERSION = "2026-12-30.3-day-panel";
 { const tag = document.getElementById('versionTag'); if(tag) tag.textContent = 'v' + APP_VERSION;
   const tag2 = document.getElementById('versionTagSidebar'); if(tag2) tag2.textContent = 'v' + APP_VERSION; }
 // Connection settings now live in config.js (a separate file) so they survive
@@ -2717,7 +2719,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
         el.id = 'calday-'+dateStr;
         el.className = 'cal-day' + (isSunday?' sunday':'') + (dateStr===today?' today':'') + (dateStr===selectedDay?' selected':'');
         el.innerHTML = `<span>${d}</span>` + (dueDates.pending.has(dateStr) ? '<span class="dot"></span>' : dueDates.doneOnly.has(dateStr) ? '<span class="dot dot-done"></span>' : '');
-        el.addEventListener('click', ()=>{ selectedDay = dateStr; renderMonthsTriple(); qaSetDate(dateStr, true); });
+        el.addEventListener('click', ()=>{ selectedDay = dateStr; renderMonthsTriple(); qaSetDate(dateStr, false); });
         grid.appendChild(el);
         cellsUsed++;
       }
@@ -2725,6 +2727,28 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
       block.appendChild(grid);
       wrap.appendChild(block);
     }
+    renderDayPanel();
+  }
+  function renderDayPanel(){
+    const el = $('dayPanel'); if(!el) return;
+    const day = selectedDay || todayStr();
+    el.innerHTML = '';
+    const h = document.createElement('div'); h.className = 'day-pane-title';
+    h.textContent = fmtDayLong(day) + (day===todayStr() ? ' · Today' : '');
+    el.appendChild(h);
+    const list = todos.filter(t=> t.start_date && t.start_date <= day && day <= (t.end_date || t.start_date))
+      .sort((a,b)=> (a.done?1:0)-(b.done?1:0) || (a.start_time||'').localeCompare(b.start_time||''));
+    if(!list.length){ const e = document.createElement('div'); e.className='empty'; e.textContent = 'Nothing scheduled this day.'; el.appendChild(e); }
+    list.forEach(t=> el.appendChild(upRow(t, todayStr())));
+    const f = document.createElement('form'); f.className = 'day-add';
+    f.innerHTML = '<input type="text" placeholder="Add a task on this day… (e.g. Lunch 12:30)" autocomplete="off"><button type="submit" class="btn-sm">Add</button>';
+    f.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const v = f.querySelector('input').value.trim(); if(!v) return;
+      qaForcedDate = day; $('quickAddInput').value = v; $('quickAddForm').requestSubmit();
+      f.querySelector('input').value = '';
+    });
+    el.appendChild(f);
   }
   function renderScheduleMonth(){ renderMonthsTriple(); renderAgenda(); renderUpcoming(); }
 
