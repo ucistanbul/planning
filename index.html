@@ -149,6 +149,14 @@
   .page-body ol ol ol ol ol ol{list-style-type:upper-alpha;}
   .page-body a{color:var(--accent);cursor:pointer;}
   .task-link{color:var(--task);text-decoration:underline;text-decoration-color:var(--task-soft);cursor:pointer;user-select:none;}
+  .task-link.gone{color:var(--danger);text-decoration:line-through;text-decoration-style:dashed;opacity:.8;}
+  .presence{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:auto;}
+  .presence-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 7px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12px;color:var(--ink);cursor:default;}
+  .presence-chip.has-spot{cursor:pointer;}
+  .presence-chip .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+  .presence-chip.typing .dot{animation:presPulse 1s ease-in-out infinite;}
+  .presence-chip .where{color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  @keyframes presPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
   .task-link.done{color:var(--muted);text-decoration:line-through;opacity:0.65;}
   .task-link:hover{text-decoration-color:var(--task);}
   .task-link.done{opacity:0.6;text-decoration-line:line-through;}
@@ -493,6 +501,7 @@
             <input class="page-title-input" id="pageTitleInput" placeholder="Untitled page">
             <div id="pageSyncRow" style="display:flex;align-items:center;gap:8px;min-height:18px;margin:0 0 6px;font-size:12px;">
               <span id="pageSyncStatus" style="color:var(--muted);"></span>
+              <span id="pagePresence" class="presence"></span>
               <button id="pageSyncRetry" class="hidden" style="background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:12px;padding:0;">Try again</button>
             </div>
             <div id="pageCollabWarn" class="hidden" style="background:#FFF4DC;color:#7A5200;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;margin-bottom:10px;">
@@ -776,7 +785,7 @@
 
 <script>
 // ====== BUILD VERSION — bumped every time a new file is shipped ======
-const APP_VERSION = "2026-12-30.4-selfhost";
+const APP_VERSION = "2026-12-30.5-presence";
 { const tag = document.getElementById('versionTag'); if(tag) tag.textContent = 'v' + APP_VERSION;
   const tag2 = document.getElementById('versionTagSidebar'); if(tag2) tag2.textContent = 'v' + APP_VERSION; }
 // Connection settings now live in config.js (a separate file) so they survive
@@ -1393,7 +1402,10 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
           dom.addEventListener('click', (e)=>{
             e.preventDefault();
             const t = todos.find(x=>x.id===node.attrs.taskId);
-            if(t) goToTaskContext(t);
+            if(t){ goToTaskContext(t); return; }
+            const gone = deletedTodos.find(x=>x.id===node.attrs.taskId);
+            if(gone) showUndoToast('That task was deleted: "' + (gone.text || node.attrs.text) + '"', async ()=>{ await restoreItem('todos', gone.id); refreshTaskLinkAppearance(); }, 'Restore');
+            else showUndoToast('That task can\'t be found. It was probably deleted for good.', null);
           });
           return { dom };
         };
@@ -1439,6 +1451,9 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     pageBodyEl.querySelectorAll('.task-link[data-task-id]').forEach(el=>{
       const t = todos.find(x=>x.id===el.dataset.taskId);
       el.classList.toggle('done', !!(t && t.done));
+      const isGone = !t && deletedTodos.some(x=>x.id===el.dataset.taskId);
+      el.classList.toggle('gone', isGone);
+      if(isGone) el.title = 'This task was deleted. Click to restore it.'; else if(t) el.title = 'Click to view in Tasks';
     });
   }
   let knownTaskLinkIds = new Set();
@@ -1668,6 +1683,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     window.addEventListener('online', c.onWake);
     window.addEventListener('pagehide', c.onHide);
 
+    startPresence(c);
     pullCollabUpdates(c); // closes any gap between the initial load and the live subscription starting
     if(rows.length > (window.__compactAt || 200)) compactPageUpdates(pageId, rows);
   }
@@ -1770,10 +1786,90 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
 
   // Closing a page: stop listening, send anything still waiting (so the last keystrokes are never lost),
   // refresh the readable copy, then dispose of the editor.
+  // ---- Who else is on this page (Supabase realtime "presence"; nothing is stored) ----
+  function presenceColor(name){ let h = 0; for(const ch of (name||'?')) h = (h*31 + ch.charCodeAt(0)) % 360; return 'hsl(' + h + ',55%,42%)'; }
+  function headingAtSelection(editor){
+    try{
+      const pos = editor.state.selection.from;
+      let idx = -1, found = null, n = 0;
+      editor.state.doc.descendants((node, p)=>{
+        if(node.type.name === 'heading' && (node.attrs.level === 2 || node.attrs.level === 3)){
+          if(p < pos){ found = node.textContent; idx = n; }
+          n++;
+        }
+        return true;
+      });
+      return found === null ? null : { idx, text: found };
+    }catch(e){ return null; }
+  }
+  function scrollToHeadingIndex(idx){
+    const target = pageBodyEl.querySelectorAll('.ProseMirror h2, .ProseMirror h3')[idx];
+    if(!target) return;
+    target.scrollIntoView({behavior:'smooth', block:'center'});
+    try{ target.animate([{backgroundColor:'rgba(255,214,102,.75)'},{backgroundColor:'rgba(255,214,102,0)'}],{duration:1600,easing:'ease-out'}); }catch(e){}
+  }
+  function renderPresence(c){
+    const box = $('pagePresence'); if(!box) return;
+    box.innerHTML = '';
+    if(!c.presenceCh) return;
+    const state = c.presenceCh.presenceState() || {};
+    const byName = new Map();
+    Object.entries(state).forEach(([key, metas])=>{
+      if(key === c.clientId) return;
+      (metas || []).forEach(m=>{
+        if(!m || !m.name) return;
+        const prev = byName.get(m.name);
+        if(!prev || (m.at||0) > (prev.at||0)) byName.set(m.name, m);
+      });
+    });
+    byName.forEach(m=>{
+      const chip = document.createElement('span');
+      const typing = m.typingAt && (Date.now() - m.typingAt) < 6000;
+      chip.className = 'presence-chip' + (typing ? ' typing' : '') + (m.heading ? ' has-spot' : '');
+      const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = presenceColor(m.name);
+      const nm = document.createElement('span'); nm.textContent = m.name + (typing ? ' is typing…' : '');
+      chip.appendChild(dot); chip.appendChild(nm);
+      if(m.heading){
+        const w = document.createElement('span'); w.className = 'where'; w.textContent = '· ' + (m.heading.text || '(untitled)');
+        chip.appendChild(w);
+        chip.title = m.name + ' is in "' + (m.heading.text || '(untitled)') + '". Click to jump there.';
+        chip.addEventListener('click', ()=>scrollToHeadingIndex(m.heading.idx));
+      } else chip.title = m.name + ' has this page open';
+      box.appendChild(chip);
+    });
+  }
+  function startPresence(c){
+    try{
+      const ch = sb.channel('page-presence-' + c.pageId, { config: { presence: { key: c.clientId } } });
+      c.presenceCh = ch;
+      c.presenceState = { name: myName || 'Someone', at: Date.now(), typingAt: 0, heading: null };
+      let lastSent = 0, queued = null;
+      c.presenceSend = (force)=>{
+        const now = Date.now();
+        if(!force && now - lastSent < 1500){ if(!queued) queued = setTimeout(()=>{ queued = null; c.presenceSend(true); }, 1500 - (now - lastSent)); return; }
+        lastSent = now; c.presenceState.at = now;
+        try{ ch.track(c.presenceState); }catch(e){}
+      };
+      ch.on('presence', { event: 'sync' }, ()=>renderPresence(c));
+      ch.subscribe(status=>{ if(status === 'SUBSCRIBED') c.presenceSend(true); });
+      c.presenceTimer = setInterval(()=>renderPresence(c), 3000); // lets "is typing…" fade out
+      c.onPresSel = ()=>{ c.presenceState.heading = headingAtSelection(c.editor); c.presenceSend(false); };
+      c.onPresUpdate = ({ transaction })=>{ const ym = transaction && transaction.getMeta(window.TiptapCore.ySyncPluginKey); if(transaction && transaction.docChanged && !(ym && ym.isChangeOrigin) && !c.applyingRemote){ c.presenceState.typingAt = Date.now(); c.presenceState.heading = headingAtSelection(c.editor); c.presenceSend(false); } };
+      c.editor.on('selectionUpdate', c.onPresSel);
+      c.editor.on('update', c.onPresUpdate);
+    }catch(e){ console.warn('presence unavailable', e); }
+  }
+  function stopPresence(c){
+    clearInterval(c.presenceTimer);
+    try{ if(c.presenceCh) sb.removeChannel(c.presenceCh); }catch(e){}
+    c.presenceCh = null;
+    const box = $('pagePresence'); if(box) box.innerHTML = '';
+  }
   async function teardownCollab(){
     const c = collab;
     if(!c) return;
     collab = null;
+    stopPresence(c);
     clearTimeout(c.flushTimer); clearTimeout(c.bodyTimer); clearInterval(c.pollTimer);
     document.removeEventListener('visibilitychange', c.onVisible);
     window.removeEventListener('focus', c.onWake);
@@ -3081,14 +3177,17 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     return true;
   }
   let undoToastTimer = null;
-  function showUndoToast(message, undoFn){
+  function showUndoToast(message, undoFn, label){
     let el = $('undoToast');
     if(!el){ el = document.createElement('div'); el.id = 'undoToast'; el.className = 'undo-toast'; document.body.appendChild(el); }
     el.innerHTML = '';
     const span = document.createElement('span'); span.textContent = message;
-    const btn = document.createElement('button'); btn.textContent = 'Undo';
-    btn.addEventListener('click', async ()=>{ el.classList.add('hidden'); clearTimeout(undoToastTimer); await undoFn(); });
-    el.appendChild(span); el.appendChild(btn);
+    el.appendChild(span);
+    if(undoFn){
+      const btn = document.createElement('button'); btn.textContent = label || 'Undo';
+      btn.addEventListener('click', async ()=>{ el.classList.add('hidden'); clearTimeout(undoToastTimer); await undoFn(); });
+      el.appendChild(btn);
+    }
     el.classList.remove('hidden');
     clearTimeout(undoToastTimer);
     undoToastTimer = setTimeout(()=>el.classList.add('hidden'), 9000);
