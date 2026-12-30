@@ -11,8 +11,14 @@ const SENDER = { name: 'Basecamp', email: 'office@ucistanbul.org' };
 const TZ = 'Europe/Istanbul';
 const DUE_FROM_HOUR = 8, DUE_UNTIL_HOUR = 21; // local hours in which due-soon reminders go out
 
+// Browsers refuse to call this from the app unless these headers are sent (and the OPTIONS "preflight" is answered).
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
 const json = (b: unknown, status = 200) =>
-  new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  new Response(JSON.stringify(b), { status, headers: { ...CORS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const key = (s: unknown) => String(s ?? '').trim().toLowerCase();
 
@@ -50,6 +56,7 @@ async function send(to: { email: string; name: string }, subject: string, html: 
 }
 
 Deno.serve(async (req: Request) => {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   let body: any = {};
   try { body = await req.json(); } catch (_) { /* cron sends {} */ }
