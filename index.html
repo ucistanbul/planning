@@ -781,7 +781,7 @@
 
 <script>
 // ====== BUILD VERSION — bumped every time a new file is shipped ======
-const APP_VERSION = "2026-12-08.2-list-levels";
+const APP_VERSION = "2026-12-30.1-endtime";
 { const tag = document.getElementById('versionTag'); if(tag) tag.textContent = 'v' + APP_VERSION;
   const tag2 = document.getElementById('versionTagSidebar'); if(tag2) tag2.textContent = 'v' + APP_VERSION; }
 // Connection settings now live in config.js (a separate file) so they survive
@@ -854,18 +854,36 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     return extractDateTimeFromText(text).date;
   }
   function extractDateTimeFromText(text){
+    const none = { date: null, time: null, endDate: null, endTime: null };
     try{
-      if(!window.chrono || !text) return { date: null, time: null };
+      if(!window.chrono || !text) return none;
       const results = window.chrono.parse(text, new Date(), { forwardDate: true });
       if(results && results.length){
-        const comp = results[0].start;
-        const d = comp.date();
+        const r = results[0];
+        const comp = r.start;
+        let d = comp.date();
+        // A date with no explicit year should never land in the past (chrono can miss this when a time is present).
+        const bumpYear = !comp.isCertain('year') && localDateStr(d) < todayStr();
+        if(bumpYear){ d = new Date(d); d.setFullYear(d.getFullYear()+1); }
         const date = localDateStr(d);
         const time = comp.isCertain('hour') ? `${pad(d.getHours())}:${pad(d.getMinutes())}` : null;
-        return { date, time };
+        // End of a range: "Feb 13 10am to 1pm", "10am-1pm", "Feb 13-14".
+        let endDate = null, endTime = null;
+        if(r.end){
+          let e = r.end.date();
+          if(bumpYear){ e = new Date(e); e.setFullYear(e.getFullYear()+1); }
+          const ed = localDateStr(e);
+          if(ed >= date){
+            if(r.end.isCertain('hour') && time) endTime = `${pad(e.getHours())}:${pad(e.getMinutes())}`;
+            if(ed !== date) endDate = ed;
+            // "10pm to 1am" rolls to the next day; "10am to 9am" on the same day would end before it starts, so drop it.
+            if(ed === date && endTime && time && endTime <= time) endTime = null;
+          }
+        }
+        return { date, time, endDate, endTime };
       }
     }catch(e){ /* date parsing is a nice-to-have — never let it break task creation */ }
-    return { date: null, time: null };
+    return none;
   }
   function escapeHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function linkify(s){ return escapeHtml(s).replace(/(https?:\/\/[^\s<]+)/g, url=>`<a href="${url}" target="_blank" rel="noopener">${url}</a>`); }
@@ -1889,7 +1907,8 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
       await sb.from('todos').insert({
         id: taskId, project_id: projectId, page_id: selectedPageId, text,
         done:false, priority:'normal',
-        start_date: anchor, end_date: anchor, start_time: found.time
+        start_date: anchor, end_date: (anchor === found.date && found.endDate) ? found.endDate : anchor,
+        start_time: found.time, end_time: (anchor === found.date) ? found.endTime : null
       });
     } else {
       // The first occurrence is the one linked from the page (same taskId the
@@ -1900,13 +1919,13 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
       const rows = [{
         id: taskId, project_id: projectId, page_id: selectedPageId, text,
         done:false, priority:'normal',
-        start_date: base, end_date: base, start_time: found.time, recurrence_group_id: groupId
+        start_date: base, end_date: base, start_time: found.time, end_time: found.endTime, recurrence_group_id: groupId
       }];
       for(let i=1; i<repeatCount; i++){
         const occDate = addInterval(base, repeatFreq, i);
         rows.push({
           project_id: projectId, text, done:false, priority:'normal',
-          start_date: occDate, end_date: occDate, start_time: found.time, recurrence_group_id: groupId
+          start_date: occDate, end_date: occDate, start_time: found.time, end_time: found.endTime, recurrence_group_id: groupId
         });
       }
       await sb.from('todos').insert(rows);
@@ -2032,13 +2051,15 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     let start = block.querySelector('.task-start').value || null;
     let end = block.querySelector('.task-end').value || null;
     let startTime = block.querySelector('.task-start-time').value || null;
+    let endTime = block.querySelector('.task-end-time').value || null;
     if(!start){
       const found = extractDateTimeFromText(text);
       if(found.date) start = found.date;
       if(!startTime && found.time) startTime = found.time;
+      if(!end && found.endDate) end = found.endDate;
+      if(!endTime && found.endTime) endTime = found.endTime;
     }
     if(start && !end) end = start;
-    const endTime = block.querySelector('.task-end-time').value || null;
     const assignee = block.querySelector('.task-assignee').value.trim() || null;
     const priority = block.querySelector('.task-priority').value;
     const repeatFreq = block.querySelector('.task-repeat').value;
