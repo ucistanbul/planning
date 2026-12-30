@@ -1,0 +1,4 @@
+{"name":"vb","private":true,"type":"module","dependencies":{
+"@tiptap/core":"3.31.3","@tiptap/starter-kit":"3.31.3","@tiptap/extension-table":"3.31.3","@tiptap/extension-collaboration":"3.31.3",
+"@tiptap/pm":"3.31.3","@tiptap/extensions":"3.31.3","@tiptap/y-tiptap":"3.0.9","yjs":"13.6.33","y-protocols":"1.0.7","lib0":"0.2.119",
+"chrono-node":"2","@supabase/supabase-js":"2","esbuild":"0.25"}}
