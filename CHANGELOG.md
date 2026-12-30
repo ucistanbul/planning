@@ -2,6 +2,15 @@
 
 Newest first. The version string is shown in the app footer (`APP_VERSION` in `index.html`).
 
+## 2026-12-31.1-ui-refresh
+- New **Today** home screen (replaces "Latest"): Overdue, Today and Coming up this week (your own tasks first, "Just mine" toggle), one-line add box, recently edited pages, recent activity tucked away.
+- Cleaner top bar: one Search box (press `/`), the bell, and a single menu under your name (Settings, Change my name, Export, Sign out). The full-width date banner is gone; the version number moved to Settings.
+- Tasks page opens grouped by date (Overdue / Today / This Week / Later / No Date), with "By list" as the alternative; filters for Mine, a person, and Hide done; one-line add box (`@Name` assigns, dates and times are picked up from the text).
+- Calmer task rows: only assignee, High and date are shown; the comment count only appears when there are comments; Edit / Comment / Open source page / Delete are in a ... menu (Delete still has Undo).
+- Editor: one-row toolbar with a "+ Insert" menu (Link, Task, Date & time, Table); empty "Tasks in this page" box is hidden.
+- Fixed: Cmd+Option+1 now makes a Heading and Cmd+Option+2 a Subheading (matching the dropdown and outline); the dropdown shows "Title (H1)" / "Heading 4" for older content instead of "Normal".
+- Phone: compact header, larger tap targets. Consistent line icons, larger and darker small text.
+
 ## 2026-12-30.6-notifications
 - Settings -> Email notifications: emails (via Brevo, from office@ucistanbul.org) when a task is assigned to you, when your tasks are due today/tomorrow, and when someone comments on your task or page. Includes "Send me a test email".
 - People who turn it on appear in the Assignee suggestions.
