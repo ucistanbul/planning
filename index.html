@@ -150,6 +150,7 @@
   .page-body a{color:var(--accent);cursor:pointer;}
   .task-link{color:var(--task);text-decoration:underline;text-decoration-color:var(--task-soft);cursor:pointer;user-select:none;}
   .task-link.gone{color:var(--danger);text-decoration:line-through;text-decoration-style:dashed;opacity:.8;}
+  .notif-opt{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0;} .notif-opt input{width:auto;margin:0;}
   .presence{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:auto;}
   .presence-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 7px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12px;color:var(--ink);cursor:default;}
   .presence-chip.has-spot{cursor:pointer;}
@@ -765,6 +766,19 @@
     </div>
     <div id="exportStatus" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
 
+    <div class="side-block-title" style="margin-top:24px;">Email notifications</div>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5;">Get an email when something needs you. Emails find you by your name, <b id="notifName"></b>, so tasks must be assigned to exactly that name (it appears in the Assignee suggestions once you turn this on).</p>
+    <input type="email" id="notifEmail" placeholder="Email address to send to" autocomplete="email">
+    <label class="notif-opt"><input type="checkbox" id="notifAssigned" checked> A task is assigned to me</label>
+    <label class="notif-opt"><input type="checkbox" id="notifDue" checked> A task of mine is coming up (today or tomorrow, one email)</label>
+    <label class="notif-opt"><input type="checkbox" id="notifComment" checked> Someone comments on my task or my page</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <button id="notifSave" class="btn">Turn on / save</button>
+      <button id="notifTest" class="btn-ghost">Send me a test email</button>
+      <button id="notifOff" class="btn-ghost hidden">Turn off</button>
+    </div>
+    <div id="notifStatus" style="margin-top:8px;font-size:13px;"></div>
+
     <div class="side-block-title" style="margin-top:24px;">Change your password</div>
     <input type="password" id="changePassword1" placeholder="New password (at least 8 characters)" autocomplete="new-password">
     <input type="password" id="changePassword2" placeholder="Confirm new password" autocomplete="new-password">
@@ -785,7 +799,7 @@
 
 <script>
 // ====== BUILD VERSION — bumped every time a new file is shipped ======
-const APP_VERSION = "2026-12-30.5-presence";
+const APP_VERSION = "2026-12-30.6-notifications";
 { const tag = document.getElementById('versionTag'); if(tag) tag.textContent = 'v' + APP_VERSION;
   const tag2 = document.getElementById('versionTagSidebar'); if(tag2) tag2.textContent = 'v' + APP_VERSION; }
 // Connection settings now live in config.js (a separate file) so they survive
@@ -828,6 +842,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
   const GANTT_DAYS = 220; // ~45 days back, 175 forward — feels continuous without true infinite-scroll complexity
   const GANTT_DAY_PX = 42;
   let selectedDay = null;
+  let notifNames = [], myNotif = null, notifUserId = null;
   const focusedFields = new Set();
   // (focus tracking now comes from the TipTap editor instance itself — see tiptapEditor.isFocused)
   let toolbarPromptOpen = false;
@@ -1030,6 +1045,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     await Promise.all([loadTodoLists(), loadTodos(), loadPages(), loadPageComments(), loadTaskComments(), loadPageActivity()]);
     renderAll();
     purgeOldTrash();
+    loadNotifPrefs();
     sb.channel('db-live')
       .on('postgres_changes', { event:'*', schema:'public', table:'todo_lists' }, async ()=>{ await loadTodoLists(); renderTodos(); })
       .on('postgres_changes', { event:'*', schema:'public', table:'todos' }, async ()=>{ await loadTodos(); renderTodos(); renderLatest(); renderGantt(); renderScheduleMonth(); renderNotifBadge(); renderPageTasksList(); refreshTaskLinkAppearance(); })
@@ -2256,7 +2272,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
   function renderTodos(){
     const container = $('listsContainer');
     container.innerHTML = '';
-    const allNames = Array.from(new Set(todos.map(t=>t.assignee).filter(Boolean)));
+    const allNames = Array.from(new Set([...todos.map(t=>t.assignee).filter(Boolean), ...notifNames]));
 
     if(taskGroupMode === 'time'){
       const groups = timeGroupsFor().filter(g=>g.items.length>0);
@@ -3381,7 +3397,63 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     renderNotifBadge();
   });
   $('notifClose').addEventListener('click', ()=>$('notifOverlay').classList.add('hidden'));
-  $('settingsBtn').addEventListener('click', ()=>$('settingsOverlay').classList.remove('hidden'));
+  // ---------- Email notifications ----------
+  async function loadNotifPrefs(){
+    try{
+      const { data: u } = await sb.auth.getUser();
+      notifUserId = u && u.user ? u.user.id : null;
+      const { data } = await sb.from('notification_prefs').select('*');
+      const rows = data || [];
+      notifNames = rows.map(r=>r.name).filter(Boolean);
+      myNotif = rows.find(r=>r.user_id === notifUserId) || null;
+    }catch(e){ /* table missing or offline: the block just stays in its default state */ }
+  }
+  function renderNotifBlock(){
+    $('notifName').textContent = myName || '(set your name first)';
+    const emailEl = $('notifEmail');
+    if(!emailEl.value) emailEl.value = (myNotif && myNotif.email) || '';
+    if(!emailEl.value){ sb.auth.getUser().then(({data})=>{ if(!emailEl.value && data && data.user) emailEl.value = data.user.email || ''; }); }
+    $('notifAssigned').checked = myNotif ? myNotif.on_assigned : true;
+    $('notifDue').checked = myNotif ? myNotif.on_due : true;
+    $('notifComment').checked = myNotif ? myNotif.on_comment : true;
+    $('notifOff').classList.toggle('hidden', !myNotif);
+    const st = $('notifStatus');
+    if(myNotif && myNotif.name !== myName){ st.style.color = 'var(--danger)'; st.textContent = 'Emails are set up under the name "' + myNotif.name + '", but this device uses "' + myName + '". Press Turn on / save to switch them to "' + myName + '".'; }
+    else if(myNotif){ st.style.color = 'var(--muted)'; st.textContent = 'On. Sending to ' + myNotif.email + '.'; }
+    else { st.style.color = 'var(--muted)'; st.textContent = 'Off.'; }
+  }
+  $('notifSave').addEventListener('click', async ()=>{
+    const st = $('notifStatus'); st.style.color = 'var(--muted)';
+    const email = $('notifEmail').value.trim();
+    if(!myName){ st.style.color = 'var(--danger)'; st.textContent = 'Set your name first (it is asked when you open the app).'; return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ st.style.color = 'var(--danger)'; st.textContent = 'Enter a valid email address.'; return; }
+    if(!notifUserId){ await loadNotifPrefs(); if(!notifUserId){ st.style.color = 'var(--danger)'; st.textContent = 'Could not tell who you are. Sign in again.'; return; } }
+    st.textContent = 'Saving…';
+    const row = { user_id: notifUserId, name: myName, email, on_assigned: $('notifAssigned').checked, on_due: $('notifDue').checked, on_comment: $('notifComment').checked, updated_at: new Date().toISOString() };
+    const { error } = await sb.from('notification_prefs').upsert(row, { onConflict: 'user_id' });
+    if(error){ st.style.color = 'var(--danger)'; st.textContent = 'Could not save: ' + error.message; return; }
+    await loadNotifPrefs(); renderNotifBlock(); renderTodos();
+    st.textContent = 'Saved. You will get emails at ' + email + '. Tasks assigned to "' + myName + '" will reach you.';
+  });
+  $('notifOff').addEventListener('click', async ()=>{
+    if(!notifUserId) return;
+    const { error } = await sb.from('notification_prefs').delete().eq('user_id', notifUserId);
+    if(error){ $('notifStatus').style.color = 'var(--danger)'; $('notifStatus').textContent = 'Could not turn off: ' + error.message; return; }
+    await loadNotifPrefs(); renderNotifBlock();
+  });
+  $('notifTest').addEventListener('click', async ()=>{
+    const st = $('notifStatus'); st.style.color = 'var(--muted)'; st.textContent = 'Sending…';
+    if(!myNotif){ st.style.color = 'var(--danger)'; st.textContent = 'Press Turn on / save first, then send the test.'; return; }
+    try{
+      const { data: sess } = await sb.auth.getSession();
+      const tok = sess && sess.session ? sess.session.access_token : '';
+      const r = await fetch(window.BCJR_CONFIG.SUPABASE_URL + '/functions/v1/notify', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + tok, 'apikey': window.BCJR_CONFIG.SUPABASE_PUBLISHABLE_KEY }, body: JSON.stringify({ test:true }) });
+      const j = await r.json().catch(()=>({}));
+      if(r.ok && j.ok){ st.style.color = 'var(--accent)'; st.textContent = 'Sent to ' + j.sent_to + '. Check your inbox (and spam).'; }
+      else { st.style.color = 'var(--danger)'; st.textContent = 'Could not send: ' + (j.error || ('HTTP ' + r.status)); }
+    }catch(e){ st.style.color = 'var(--danger)'; st.textContent = 'Could not reach the email service: ' + e.message; }
+  });
+  $('settingsBtn').addEventListener('click', ()=>{ $('settingsOverlay').classList.remove('hidden'); loadNotifPrefs().then(renderNotifBlock); });
   $('settingsClose').addEventListener('click', ()=>$('settingsOverlay').classList.add('hidden'));
 
   $('changePasswordBtn').addEventListener('click', async ()=>{
