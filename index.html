@@ -348,6 +348,75 @@
   .gantt-row:hover .gantt-label{background:var(--bg);}
   .gantt-row.done .gantt-label{color:var(--muted);text-decoration:line-through;opacity:0.7;}
 
+  /* --- Schedule v2 --- */
+  .sched-sticky{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px;margin-bottom:6px;border-bottom:1px solid transparent;}
+  .sched-sticky.is-stuck{border-bottom-color:var(--border);box-shadow:0 3px 8px rgba(0,0,0,0.06);}
+  .sched-title-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+  .sched-title-row .section-title{margin:0;}
+  .sched-seg{display:flex;margin-left:auto;}
+  .sched-seg .btn-ghost{border-radius:0;margin-left:-1px;}
+  .sched-seg .btn-ghost:first-child{border-radius:8px 0 0 8px;margin-left:0;}
+  .sched-seg .btn-ghost:last-child{border-radius:0 8px 8px 0;}
+  .quick-add{display:flex;gap:6px;align-items:center;}
+  .quick-add input{flex:1;min-width:0;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;background:var(--surface);color:var(--ink);}
+  .quick-add input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent);}
+  .quick-add .btn-ghost{white-space:nowrap;padding:10px 11px;}
+  .qa-preview{font-size:12px;color:var(--muted);min-height:18px;margin:6px 2px 0;line-height:1.4;}
+  .qa-preview b{color:var(--accent);font-weight:700;}
+  .qa-chip{display:inline-flex;align-items:center;gap:4px;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:2px 4px 2px 9px;font-weight:700;margin-right:8px;}
+  .qa-chip button{border:none;background:none;color:var(--accent);cursor:pointer;font-size:15px;line-height:1;padding:0 4px;}
+  #upcomingView{padding-bottom:40px;}
+  .up-month{font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 -2px;padding-top:6px;border-top:1px solid var(--border);}
+  .up-day-head{position:sticky;top:var(--schedHeadH,120px);z-index:5;background:var(--bg);display:flex;align-items:baseline;gap:8px;padding:12px 2px 6px;font-family:'Manrope',sans-serif;}
+  .up-day-head .d{font-size:14px;font-weight:800;}
+  .up-day-head .rel{font-size:12px;color:var(--muted);}
+  .up-day-head .up-add{margin-left:auto;opacity:.55;}
+  .up-day:hover .up-add, .up-add:focus{opacity:1;}
+  .up-day.today .up-day-head .d{color:var(--accent);}
+  .up-overdue .up-day-head .d{color:var(--danger);}
+  .up-none{font-size:13px;color:var(--muted);padding:2px 4px 6px;}
+  .up-row{display:flex;align-items:flex-start;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;margin-bottom:6px;cursor:pointer;}
+  .up-row:hover{border-color:var(--accent);}
+  .up-row.high{border-left:3px solid var(--danger);}
+  .up-row.done{opacity:.55;}
+  .up-row.done .up-title{text-decoration:line-through;}
+  .up-check{width:18px;height:18px;border:1.5px solid var(--muted);border-radius:50%;flex:none;margin-top:1px;cursor:pointer;background:none;padding:0;position:relative;}
+  .up-check:hover{border-color:var(--accent);background:var(--accent-soft);}
+  .up-row.done .up-check{background:var(--accent);border-color:var(--accent);}
+  .up-row.done .up-check::after{content:"✓";color:#fff;font-size:11px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .up-time{width:74px;flex:none;font-size:12px;font-weight:600;color:var(--ink);padding-top:2px;font-variant-numeric:tabular-nums;}
+  .up-time-end{font-weight:400;color:var(--muted);}
+  .up-body{flex:1;min-width:0;}
+  .up-title{font-size:14px;line-height:1.35;word-break:break-word;}
+  .up-meta{font-size:11px;color:var(--muted);margin-top:2px;}
+  .up-done{margin-top:22px;}
+  .up-done summary{cursor:pointer;font-family:'Manrope',sans-serif;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+  /* Timeline: the date headings stay put while you scroll, inside its own scroll box */
+  .gantt-wrap{overflow:auto;max-height:calc(100vh - 250px);}
+  .gantt-months{position:sticky;top:0;z-index:4;}
+  .gantt-days{position:sticky;top:var(--ganttMonthH,37px);z-index:4;background:var(--surface);}
+  /* Trash + undo */
+  .trash-row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;}
+  .trash-info{flex:1;min-width:0;}
+  .trash-title{font-size:14px;word-break:break-word;}
+  .trash-meta{font-size:11px;color:var(--muted);margin-top:2px;}
+  .undo-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;z-index:80;display:flex;gap:14px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:90vw;}
+  .undo-toast.hidden{display:none;}
+  .undo-toast button{background:none;border:none;color:var(--gold-soft);font-weight:800;font-size:13px;cursor:pointer;padding:0;}
+  .gantt-head .btn-sm{width:auto;height:auto;padding:6px 10px;font-size:12px;}
+  nav.tabs{z-index:40;}
+  .qa-preview{min-height:0;}
+  .sched-sticky.is-stuck .qa-hint{display:none;}
+  @media (max-width:600px){
+    .sched-title-row{flex-wrap:nowrap;gap:6px;margin-bottom:6px;}
+    .sched-title-row .section-title{font-size:18px;white-space:nowrap;}
+    .sched-seg .btn-ghost{padding:7px 8px;font-size:12px;}
+    .sched-sticky{padding:6px 0 6px;}
+    .qa-hint{display:none;}
+    .quick-add .btn-ghost{padding:10px 8px;}
+  }
+
+
   .month-today-row{display:flex;justify-content:space-between;margin-bottom:8px;gap:8px;}
   .month-day-layout{display:flex;flex-direction:column;gap:20px;}
   .month-pane{width:100%;}
@@ -604,13 +673,25 @@
     </section>
 
     <section id="tab-sched">
-      <h2 class="section-title">Schedule</h2>
-      <div class="sched-toggle">
-        <button class="btn-ghost on" id="showGanttBtn">Timeline</button>
-        <button class="btn-ghost" id="showCalBtn">Month</button>
-        <button class="btn-ghost" id="addApptBtn" style="margin-left:auto;">📅 Add appointment</button>
+      <div class="sched-sticky" id="schedSticky">
+        <div class="sched-title-row">
+          <h2 class="section-title">Schedule</h2>
+          <button class="btn-sm" id="schedTodayBtn" title="Jump to today">Today</button>
+          <div class="sched-seg">
+            <button class="btn-ghost on" id="showUpcomingBtn">Upcoming</button>
+            <button class="btn-ghost" id="showCalBtn">Month</button>
+            <button class="btn-ghost" id="showGanttBtn">Timeline</button>
+          </div>
+        </div>
+        <form class="quick-add" id="quickAddForm" autocomplete="off">
+          <input type="text" id="quickAddInput" placeholder="Add to schedule: Elders meeting Jan 5 7pm to 9pm" enterkeyhint="done" aria-label="Add a task or event">
+          <button class="btn" type="submit" id="quickAddBtn">Add</button>
+          <button class="btn-ghost" type="button" id="addApptBtn" title="Create a repeating event and a calendar file">📅 Repeat…</button>
+        </form>
+        <div class="qa-preview" id="quickAddPreview"></div>
       </div>
-      <div id="ganttView">
+      <div id="upcomingView"></div>
+      <div id="ganttView" class="hidden">
         <div class="gantt-head">
           <button id="ganttPrev">‹</button>
           <div class="range" id="ganttRange"></div>
@@ -729,6 +810,14 @@
   <div class="overlay-body" id="notifResults"></div>
 </div>
 
+<div class="overlay hidden" id="trashOverlay">
+  <div class="overlay-head">
+    <div style="font-family:'Manrope',sans-serif;font-size:17px;">Recently deleted</div>
+    <button class="close" id="trashClose" style="margin-left:auto;">×</button>
+  </div>
+  <div class="overlay-body" id="trashBody"></div>
+</div>
+
 <div class="overlay hidden" id="settingsOverlay">
   <div class="overlay-head">
     <div style="font-family:'Manrope',sans-serif;font-size:17px;">Settings</div>
@@ -761,6 +850,14 @@
       </button>
     </div>
 
+    <div class="side-block-title" style="margin-top:24px;">Backup &amp; recently deleted</div>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5;">Download a copy of every page, task and comment, or bring back something deleted in the last 30 days.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="exportBtn" class="btn">⬇ Export everything</button>
+      <button id="trashBtn" class="btn-ghost">🗑 Recently deleted <span id="trashCount"></span></button>
+    </div>
+    <div id="exportStatus" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
+
     <div class="side-block-title" style="margin-top:24px;">Change your password</div>
     <input type="password" id="changePassword1" placeholder="New password (at least 8 characters)" autocomplete="new-password">
     <input type="password" id="changePassword2" placeholder="Confirm new password" autocomplete="new-password">
@@ -781,7 +878,7 @@
 
 <script>
 // ====== BUILD VERSION — bumped every time a new file is shipped ======
-const APP_VERSION = "2026-12-30.1-endtime";
+const APP_VERSION = "2026-12-30.2-schedule-trash";
 { const tag = document.getElementById('versionTag'); if(tag) tag.textContent = 'v' + APP_VERSION;
   const tag2 = document.getElementById('versionTagSidebar'); if(tag2) tag2.textContent = 'v' + APP_VERSION; }
 // Connection settings now live in config.js (a separate file) so they survive
@@ -854,7 +951,8 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     return extractDateTimeFromText(text).date;
   }
   function extractDateTimeFromText(text){
-    const none = { date: null, time: null, endDate: null, endTime: null };
+    const none = { date: null, time: null, endDate: null, endTime: null, matched: [] };
+    const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
     try{
       if(!window.chrono || !text) return none;
       const results = window.chrono.parse(text, new Date(), { forwardDate: true });
@@ -866,7 +964,8 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
         const bumpYear = !comp.isCertain('year') && localDateStr(d) < todayStr();
         if(bumpYear){ d = new Date(d); d.setFullYear(d.getFullYear()+1); }
         const date = localDateStr(d);
-        const time = comp.isCertain('hour') ? `${pad(d.getHours())}:${pad(d.getMinutes())}` : null;
+        let time = comp.isCertain('hour') ? hm(d) : null;
+        const matched = [r.text];
         // End of a range: "Feb 13 10am to 1pm", "10am-1pm", "Feb 13-14".
         let endDate = null, endTime = null;
         if(r.end){
@@ -874,13 +973,26 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
           if(bumpYear){ e = new Date(e); e.setFullYear(e.getFullYear()+1); }
           const ed = localDateStr(e);
           if(ed >= date){
-            if(r.end.isCertain('hour') && time) endTime = `${pad(e.getHours())}:${pad(e.getMinutes())}`;
+            if(r.end.isCertain('hour') && time) endTime = hm(e);
             if(ed !== date) endDate = ed;
             // "10pm to 1am" rolls to the next day; "10am to 9am" on the same day would end before it starts, so drop it.
             if(ed === date && endTime && time && endTime <= time) endTime = null;
           }
         }
-        return { date, time, endDate, endTime };
+        // A time that sits apart from the date: "Sunday service 11am", "Elders Jan 5, starts 7pm to 9pm".
+        if(!time){
+          const rest = text.slice(0, r.index) + ' ' + text.slice(r.index + r.text.length);
+          const r2 = window.chrono.parse(rest, new Date(), { forwardDate: true })[0];
+          if(r2 && r2.start.isCertain('hour') && !r2.start.isCertain('day') && !r2.start.isCertain('month') && !r2.start.isCertain('weekday')){
+            time = hm(r2.start.date());
+            matched.push(r2.text);
+            if(r2.end && r2.end.isCertain('hour')){
+              const t2 = hm(r2.end.date());
+              if(!endDate && t2 > time) endTime = t2;
+            }
+          }
+        }
+        return { date, time, endDate, endTime, matched };
       }
     }catch(e){ /* date parsing is a nice-to-have — never let it break task creation */ }
     return none;
@@ -1010,6 +1122,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     projectId = proj && proj[0] ? proj[0].id : null;
     await Promise.all([loadTodoLists(), loadTodos(), loadPages(), loadPageComments(), loadTaskComments(), loadPageActivity()]);
     renderAll();
+    purgeOldTrash();
     sb.channel('db-live')
       .on('postgres_changes', { event:'*', schema:'public', table:'todo_lists' }, async ()=>{ await loadTodoLists(); renderTodos(); })
       .on('postgres_changes', { event:'*', schema:'public', table:'todos' }, async ()=>{ await loadTodos(); renderTodos(); renderLatest(); renderGantt(); renderScheduleMonth(); renderNotifBadge(); renderPageTasksList(); refreshTaskLinkAppearance(); })
@@ -1085,7 +1198,10 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
   }
   async function loadPages(){
     const { data } = await sb.from('pages').select('*').order('updated_at', {ascending:false});
-    pages = data || [];
+    const allPages = data || [];
+    pages = allPages.filter(p=>!p.deleted_at);
+    deletedPages = allPages.filter(p=>p.deleted_at);
+    if(typeof renderTrashCount === 'function') renderTrashCount();
     pages.forEach(p=>{
       const { html, changed } = sanitizePageBodyHtml(p.body);
       if(changed){
@@ -1205,11 +1321,15 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
   $('pageDeleteBtn').addEventListener('click', async ()=>{
     if(!selectedPageId) return;
     const p = pages.find(x=>x.id===selectedPageId);
-    const ok = confirm(`Delete "${p ? (p.title||'Untitled page') : 'this page'}"? Any tasks created from it stay in Tasks, just unlinked. This can't be undone.`);
+    const pageName = p ? (p.title||'Untitled page') : 'this page';
+    const ok = confirm(`Delete "${pageName}"? You can bring it back for 30 days from ⚙︎ Settings → Recently deleted.`);
     if(!ok) return;
     const idToDelete = selectedPageId;
     $('pageBackBtn').click();
-    await sb.from('pages').delete().eq('id', idToDelete);
+    if(await softDelete('pages', idToDelete)){
+      await loadPages(); renderPagesList(); renderLatest();
+      showUndoToast('Page deleted: ' + pageName, ()=>restoreItem('pages', idToDelete));
+    }
   });
 
   // Returns true if this stored HTML contains anything the current TipTap
@@ -1439,7 +1559,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
       if(!current.has(id)){
         const existing = todos.find(x=>x.id===id);
         if(existing && existing.page_id) dbFire(sb.from('page_activity').insert({ page_id: existing.page_id, actor: myName, action: `removed the task "${existing.text}"` }));
-        dbFire(sb.from('todos').delete().eq('id', id));
+        dbFire(sb.from('todos').update({ deleted_at: new Date().toISOString() }).eq('id', id)); // recoverable from Recently deleted
       }
     });
     knownTaskLinkIds = current;
@@ -2000,7 +2120,14 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
 
   // ================= TASKS =================
   async function loadTodoLists(){ const { data } = await sb.from('todo_lists').select('*').order('position', {ascending:true}); todoLists = data || []; }
-  async function loadTodos(){ const { data } = await sb.from('todos').select('*').order('created_at', {ascending:false}); todos = data || []; }
+  let deletedTodos = [], deletedPages = [];
+  async function loadTodos(){
+    const { data } = await sb.from('todos').select('*').order('created_at', {ascending:false});
+    const all = data || [];
+    todos = all.filter(t=>!t.deleted_at);            // deleted items live in "Recently deleted", not in the app
+    deletedTodos = all.filter(t=>t.deleted_at);
+    if(typeof renderTrashCount === 'function') renderTrashCount();
+  }
   async function loadTaskComments(){ const { data } = await sb.from('task_comments').select('*').order('created_at', {ascending:true}); taskComments = data || []; }
 
   $('newListBtn').addEventListener('click', async ()=>{
@@ -2302,7 +2429,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
           if(!confirm('Delete this task and every future occurrence in this series? Past occurrences are kept.')) return;
           const toDelete = todos.filter(x=>x.recurrence_group_id===t.recurrence_group_id && x.start_date >= t.start_date);
           logTaskActivity(`removed this task and ${toDelete.length-1} future occurrence${toDelete.length-1===1?'':'s'} of "${t.text}"`);
-          for(const x of toDelete) await sb.from('todos').delete().eq('id', x.id);
+          await softDelete('todos', toDelete.map(x=>x.id));
           editingTaskId = null;
           renderTodos(); renderPageTasksList();
         });
@@ -2377,7 +2504,10 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     row.querySelector('.del').addEventListener('click', async (e)=>{
       e.stopPropagation();
       logTaskActivity(`removed the task "${t.text}"`);
-      await sb.from('todos').delete().eq('id', t.id);
+      if(await softDelete('todos', t.id)){
+        await loadTodos(); renderTodos(); renderLatest(); renderGantt(); renderScheduleMonth();
+        showUndoToast('Task deleted: ' + t.text, ()=>restoreItem('todos', t.id));
+      }
     });
     row.querySelector('.body').addEventListener('click', (e)=>{ if(e.target.closest('.tc-toggle') || e.target.closest('.src-page')) return; editingTaskId = t.id; renderTodos(); renderPageTasksList(); });
     const srcBtn = row.querySelector('.src-page');
@@ -2435,8 +2565,6 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
   }
 
   // ================= SCHEDULE: GANTT =================
-  $('showGanttBtn').addEventListener('click', ()=>{ $('showGanttBtn').classList.add('on'); $('showCalBtn').classList.remove('on'); $('ganttView').classList.remove('hidden'); $('calView').classList.add('hidden'); });
-  $('showCalBtn').addEventListener('click', ()=>{ $('showCalBtn').classList.add('on'); $('showGanttBtn').classList.remove('on'); $('calView').classList.remove('hidden'); $('ganttView').classList.add('hidden'); });
   $('ganttPrev').addEventListener('click', ()=>{ $('ganttInner').parentElement.scrollBy({left:-GANTT_DAY_PX*14, behavior:'smooth'}); });
   $('ganttNext').addEventListener('click', ()=>{ $('ganttInner').parentElement.scrollBy({left:GANTT_DAY_PX*14, behavior:'smooth'}); });
   $('ganttToday').addEventListener('click', ()=>{ scrollGanttToToday(); });
@@ -2589,7 +2717,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
         el.id = 'calday-'+dateStr;
         el.className = 'cal-day' + (isSunday?' sunday':'') + (dateStr===today?' today':'') + (dateStr===selectedDay?' selected':'');
         el.innerHTML = `<span>${d}</span>` + (dueDates.pending.has(dateStr) ? '<span class="dot"></span>' : dueDates.doneOnly.has(dateStr) ? '<span class="dot dot-done"></span>' : '');
-        el.addEventListener('click', ()=>{ selectedDay = dateStr; renderMonthsTriple(); });
+        el.addEventListener('click', ()=>{ selectedDay = dateStr; renderMonthsTriple(); qaSetDate(dateStr, true); });
         grid.appendChild(el);
         cellsUsed++;
       }
@@ -2598,7 +2726,7 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
       wrap.appendChild(block);
     }
   }
-  function renderScheduleMonth(){ renderMonthsTriple(); renderAgenda(); }
+  function renderScheduleMonth(){ renderMonthsTriple(); renderAgenda(); renderUpcoming(); }
 
   $('calPrev').addEventListener('click', ()=>{ calDate.setMonth(calDate.getMonth()-1); renderMonthsTriple(); });
   $('calNext').addEventListener('click', ()=>{ calDate.setMonth(calDate.getMonth()+1); renderMonthsTriple(); });
@@ -2780,6 +2908,357 @@ const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHAB
     await sb.from('todos').insert(rows);
     $('apptDone').classList.remove('hidden');
   });
+
+  // ================= SCHEDULE v2: Upcoming list, quick-add, sticky header =================
+  let schedView = 'upcoming';
+  let qaForcedDate = null;
+  function fmtDayLong(dateStr){ return new Date(dateStr+'T00:00:00').toLocaleDateString(undefined,{weekday:'short', month:'short', day:'numeric'}); }
+  function daysBetween(aStr, bStr){ return Math.round((new Date(bStr+'T00:00:00') - new Date(aStr+'T00:00:00')) / 86400000); }
+  function setSchedView(v){
+    schedView = v;
+    try{ localStorage.setItem('bcjr-sched-view', v); }catch(e){}
+    $('showUpcomingBtn').classList.toggle('on', v==='upcoming');
+    $('showCalBtn').classList.toggle('on', v==='month');
+    $('showGanttBtn').classList.toggle('on', v==='timeline');
+    $('upcomingView').classList.toggle('hidden', v!=='upcoming');
+    $('calView').classList.toggle('hidden', v!=='month');
+    $('ganttView').classList.toggle('hidden', v!=='timeline');
+    updateSchedHeadH(); updateGanttHeadH();
+    if(v==='timeline') setTimeout(scrollGanttToToday, 30);   // it was hidden when it last rendered, so line it up with today now
+  }
+  $('showUpcomingBtn').addEventListener('click', ()=>setSchedView('upcoming'));
+  $('showCalBtn').addEventListener('click', ()=>setSchedView('month'));
+  $('showGanttBtn').addEventListener('click', ()=>setSchedView('timeline'));
+  $('schedTodayBtn').addEventListener('click', ()=>{
+    if(schedView==='month') $('calToday').click();
+    else if(schedView==='timeline') $('ganttToday').click();
+    else { const el = $('up-today'); if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); } else window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+
+  // The header stays pinned while the page scrolls; day headings pin just beneath it.
+  function updateSchedHeadH(){
+    const s = $('schedSticky'), sec = $('tab-sched');
+    if(s && sec) sec.style.setProperty('--schedHeadH', s.offsetHeight + 'px');
+  }
+  if(window.ResizeObserver) new ResizeObserver(updateSchedHeadH).observe($('schedSticky'));
+  // Timeline: pin the day row exactly beneath the month band, whatever height the band turns out to be.
+  function updateGanttHeadH(){
+    const m = document.querySelector('#ganttInner .gantt-months'), v = $('ganttView');
+    if(m && v && m.offsetHeight) v.style.setProperty('--ganttMonthH', m.offsetHeight + 'px');
+  }
+  if(window.MutationObserver) new MutationObserver(updateGanttHeadH).observe($('ganttInner'), { childList:true });
+  window.addEventListener('resize', updateGanttHeadH);
+  window.addEventListener('resize', updateSchedHeadH);
+  window.addEventListener('scroll', ()=>{
+    const s = $('schedSticky');
+    if(s) s.classList.toggle('is-stuck', s.getBoundingClientRect().top <= 0.5);
+  }, { passive:true });
+
+  function upRow(t, today){
+    const row = document.createElement('div');
+    row.className = 'up-row' + (t.done ? ' done' : '') + (t.priority==='high' ? ' high' : '');
+    row.id = 'up-' + t.id;
+    const chk = document.createElement('button');
+    chk.className = 'up-check'; chk.title = t.done ? 'Mark not done' : 'Mark done';
+    chk.addEventListener('click', async (e)=>{
+      e.stopPropagation();
+      t.done = !t.done; renderUpcoming(); renderGantt(); renderScheduleMonth();
+      const { error } = await sb.from('todos').update({ done: t.done }).eq('id', t.id);
+      if(error){ t.done = !t.done; renderUpcoming(); alert('Could not update the task: ' + error.message); }
+    });
+    const time = document.createElement('div');
+    time.className = 'up-time';
+    if(t.start_time){
+      time.textContent = fmtTime(t.start_time);
+      if(t.end_time){ const e2 = document.createElement('div'); e2.className = 'up-time-end'; e2.textContent = 'to ' + fmtTime(t.end_time); time.appendChild(e2); }
+    } else { time.textContent = 'All day'; }
+    const body = document.createElement('div'); body.className = 'up-body';
+    const title = document.createElement('div'); title.className = 'up-title'; title.textContent = t.text;
+    const meta = document.createElement('div'); meta.className = 'up-meta';
+    const bits = [];
+    if(t.assignee) bits.push(t.assignee);
+    const end = t.end_date || t.start_date;
+    if(end > t.start_date){
+      if(t.start_date < today) bits.push('day ' + (daysBetween(t.start_date, today)+1) + ' of ' + (daysBetween(t.start_date, end)+1) + ', through ' + fmtDateShort(end));
+      else bits.push('through ' + fmtDateShort(end));
+    }
+    const srcPage = t.page_id ? pages.find(p=>p.id===t.page_id) : null;
+    if(srcPage) bits.push('📝 ' + (srcPage.title || 'Untitled page'));
+    if(t.priority==='high') bits.push('High priority');
+    meta.textContent = bits.join(' · ');
+    body.appendChild(title); if(bits.length) body.appendChild(meta);
+    row.appendChild(chk); row.appendChild(time); row.appendChild(body);
+    row.addEventListener('click', ()=>goToTaskContext(t));
+    return row;
+  }
+  function renderUpcoming(){
+    const box = $('upcomingView'); if(!box) return;
+    const today = todayStr();
+    const dated = todos.filter(t=>t.start_date);
+    const key = t => (t.start_time ? '1' + t.start_time : '0') ;
+    const sortFn = (a,b)=> a.start_date.localeCompare(b.start_date) || key(a).localeCompare(key(b)) || (a.created_at||'').localeCompare(b.created_at||'');
+    const open = dated.filter(t=>!t.done).sort(sortFn);
+    const overdue = [], groups = new Map();
+    open.forEach(t=>{
+      const end = t.end_date || t.start_date;
+      if(end < today){ overdue.push(t); return; }
+      const day = t.start_date < today ? today : t.start_date;   // multi-day tasks already under way sit under Today
+      if(!groups.has(day)) groups.set(day, []);
+      groups.get(day).push(t);
+    });
+    if(!groups.has(today)) groups.set(today, []);
+    const days = [...groups.keys()].sort();
+    box.innerHTML = '';
+
+    if(overdue.length){
+      const sec = document.createElement('div'); sec.className = 'up-day up-overdue';
+      const head = document.createElement('div'); head.className = 'up-day-head';
+      head.innerHTML = '<span class="d"></span><span class="rel"></span>';
+      head.querySelector('.d').textContent = 'Overdue';
+      head.querySelector('.rel').textContent = overdue.length + (overdue.length===1 ? ' task' : ' tasks');
+      sec.appendChild(head);
+      overdue.forEach(t=>{
+        const r = upRow(t, today);
+        const when = document.createElement('div'); when.className = 'up-meta';
+        const m = r.querySelector('.up-meta');
+        const label = fmtDayLong(t.start_date) + ' (' + Math.abs(daysBetween(t.start_date, today)) + 'd ago)';
+        if(m) m.textContent = label + ' · ' + m.textContent; else { when.textContent = label; r.querySelector('.up-body').appendChild(when); }
+        sec.appendChild(r);
+      });
+      box.appendChild(sec);
+    }
+
+    let lastMonth = null;
+    days.forEach(day=>{
+      const d = new Date(day+'T00:00:00');
+      const monthKey = d.getFullYear() + '-' + d.getMonth();
+      if(day !== today && monthKey !== lastMonth){
+        const mh = document.createElement('div'); mh.className = 'up-month';
+        mh.textContent = d.toLocaleDateString(undefined,{month:'long', year:'numeric'});
+        box.appendChild(mh);
+      }
+      lastMonth = monthKey;
+      const sec = document.createElement('div'); sec.className = 'up-day' + (day===today ? ' today' : '');
+      if(day===today) sec.id = 'up-today';
+      sec.dataset.date = day;
+      const head = document.createElement('div'); head.className = 'up-day-head';
+      const diff = daysBetween(today, day);
+      const dLabel = document.createElement('span'); dLabel.className = 'd';
+      dLabel.textContent = day===today ? 'Today' : diff===1 ? 'Tomorrow' : fmtDayLong(day);
+      const rel = document.createElement('span'); rel.className = 'rel';
+      rel.textContent = day===today ? fmtDayLong(day) : diff===1 ? fmtDayLong(day) : (diff<=30 ? 'in ' + diff + ' days' : '');
+      const add = document.createElement('button'); add.className = 'btn-sm up-add'; add.textContent = '+ Add'; add.title = 'Add a task on ' + fmtDayLong(day);
+      add.addEventListener('click', ()=>qaSetDate(day, true));
+      head.appendChild(dLabel); head.appendChild(rel); head.appendChild(add);
+      sec.appendChild(head);
+      const items = groups.get(day);
+      if(items.length===0){
+        const e = document.createElement('div'); e.className = 'up-none'; e.textContent = 'Nothing planned.'; sec.appendChild(e);
+      } else items.forEach(t=>sec.appendChild(upRow(t, today)));
+      box.appendChild(sec);
+    });
+    if(days.length===1 && groups.get(today).length===0 && overdue.length===0){
+      const e = document.createElement('div'); e.className = 'empty';
+      e.textContent = 'Nothing scheduled yet. Type a task above, like "Elders meeting Jan 5 7pm to 9pm", and press Enter.';
+      box.appendChild(e);
+    }
+
+    const done = dated.filter(t=>t.done).sort((a,b)=>b.start_date.localeCompare(a.start_date));
+    if(done.length){
+      const det = document.createElement('details'); det.className = 'up-done';
+      if(window.__upDoneOpen) det.open = true;
+      det.addEventListener('toggle', ()=>{ window.__upDoneOpen = det.open; });
+      const sum = document.createElement('summary'); sum.textContent = 'Completed (' + done.length + ')';
+      det.appendChild(sum);
+      done.forEach(t=>{ const r = upRow(t, today); const m = r.querySelector('.up-body'); const dd = document.createElement('div'); dd.className = 'up-meta'; dd.textContent = fmtDayLong(t.start_date); m.appendChild(dd); det.appendChild(r); });
+      box.appendChild(det);
+    }
+  }
+
+  // ---- Quick add ----
+  function qaParse(text){
+    const f = extractDateTimeFromText(text);
+    const date = f.date || qaForcedDate || todayStr();
+    let title = text;
+    if(f.matched && f.matched.length){
+      let t = text;
+      const bareWeekday = /^(on |next |this )?(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(day|sday|nesday|rsday|urday)?s?$/i;
+      f.matched.forEach(m=>{ if(!bareWeekday.test(m.trim())) t = t.replace(m, ' '); });   // "Sunday service" keeps its Sunday
+      t = t.replace(/\s+(on|at|from|by|until|till|@)\s*$/i,'').replace(/\s{2,}/g,' ').replace(/^[\s,.\-–:]+|[\s,.\-–:]+$/g,'').trim();
+      if(t) title = t;
+    }
+    return { title, date, fromText: !!f.date, time: f.time, endDate: f.endDate, endTime: f.endTime };
+  }
+  function qaRenderPreview(){
+    const el = $('quickAddPreview'); if(!el) return;
+    const text = $('quickAddInput').value.trim();
+    el.textContent = '';
+    if(qaForcedDate){
+      const chip = document.createElement('span'); chip.className = 'qa-chip';
+      chip.textContent = 'On ' + fmtDayLong(qaForcedDate) + ' ';
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.title = 'Clear this date';
+      x.addEventListener('click', ()=>{ qaForcedDate = null; qaRenderPreview(); });
+      chip.appendChild(x); el.appendChild(chip);
+    }
+    if(!text){ if(!qaForcedDate) { const h = document.createElement('span'); h.className = 'qa-hint'; h.textContent = 'Dates and times are picked up from what you type: "Fri 7pm", "Feb 13 10am to 1pm", "tomorrow".'; el.appendChild(h); } updateSchedHeadH(); return; }
+    const p = qaParse(text);
+    const span = document.createElement('span');
+    const when = p.endDate ? fmtDayLong(p.date) + ' → ' + fmtDayLong(p.endDate) : fmtDayLong(p.date);
+    const tm = p.time ? ' · ' + fmtTime(p.time) + (p.endTime ? '–' + fmtTime(p.endTime) : '') : ' · all day';
+    span.innerHTML = '→ <b></b>';
+    span.querySelector('b').textContent = when + tm + (p.fromText || qaForcedDate ? '' : ' (no date found, using today)');
+    el.appendChild(span);
+    updateSchedHeadH();
+  }
+  function qaSetDate(dateStr, focus){
+    qaForcedDate = dateStr;
+    qaRenderPreview();
+    if(focus && !(window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) $('quickAddInput').focus();
+    else if(focus) $('quickAddInput').scrollIntoView({block:'nearest'});
+  }
+  $('quickAddInput').addEventListener('input', qaRenderPreview);
+  $('quickAddForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const text = $('quickAddInput').value.trim();
+    if(!text) return;
+    const p = qaParse(text);
+    const btn = $('quickAddBtn'); btn.disabled = true;
+    const id = crypto.randomUUID();
+    const row = {
+      id, project_id: projectId, text: p.title, done: false, priority: 'normal',
+      start_date: p.date, end_date: p.endDate || p.date, start_time: p.time, end_time: p.endTime
+    };
+    const { error } = await sb.from('todos').insert(row);
+    btn.disabled = false;
+    if(error){ alert('Could not add that: ' + error.message); return; }
+    $('quickAddInput').value = ''; qaForcedDate = null; qaRenderPreview();
+    await loadTodos(); renderTodos(); renderLatest(); renderGantt(); renderScheduleMonth();
+    const el = document.getElementById('up-' + id);
+    if(el){ el.classList.add('flash-highlight'); if(schedView==='upcoming') el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    $('quickAddInput').focus();
+  });
+  // "Repeat…" opens the full appointment form, carrying over whatever was typed.
+  $('addApptBtn').addEventListener('click', ()=>{
+    const text = $('quickAddInput').value.trim();
+    const date = qaForcedDate;
+    if(text){
+      const p = qaParse(text);
+      $('apptTitle').value = p.title; $('apptDate').value = p.date;
+      if(p.time) $('apptStartTime').value = p.time;
+      if(p.endTime) $('apptEndTime').value = p.endTime;
+    } else if(date){ $('apptDate').value = date; }
+    updateApptRepeatDesc();
+  });
+  qaRenderPreview();
+  { let v = 'upcoming'; try{ v = localStorage.getItem('bcjr-sched-view') || 'upcoming'; }catch(e){} if(!['upcoming','month','timeline'].includes(v)) v = 'upcoming'; setSchedView(v); }
+
+  // ================= RECENTLY DELETED (trash) + EXPORT =================
+  const TRASH_DAYS = 30;
+  async function softDelete(table, ids){
+    const list = Array.isArray(ids) ? ids : [ids];
+    const { error } = await sb.from(table).update({ deleted_at: new Date().toISOString() }).in('id', list);
+    if(error){ console.error(error); alert('Could not delete that: ' + error.message); return false; }
+    return true;
+  }
+  let undoToastTimer = null;
+  function showUndoToast(message, undoFn){
+    let el = $('undoToast');
+    if(!el){ el = document.createElement('div'); el.id = 'undoToast'; el.className = 'undo-toast'; document.body.appendChild(el); }
+    el.innerHTML = '';
+    const span = document.createElement('span'); span.textContent = message;
+    const btn = document.createElement('button'); btn.textContent = 'Undo';
+    btn.addEventListener('click', async ()=>{ el.classList.add('hidden'); clearTimeout(undoToastTimer); await undoFn(); });
+    el.appendChild(span); el.appendChild(btn);
+    el.classList.remove('hidden');
+    clearTimeout(undoToastTimer);
+    undoToastTimer = setTimeout(()=>el.classList.add('hidden'), 9000);
+  }
+  async function restoreItem(table, id){
+    const { error } = await sb.from(table).update({ deleted_at: null }).eq('id', id);
+    if(error){ alert('Could not restore that: ' + error.message); return false; }
+    await Promise.all([loadTodos(), loadPages()]);
+    renderAll(); renderTrash();
+    return true;
+  }
+  function purgeOldTrash(){
+    const cutoff = new Date(Date.now() - TRASH_DAYS*86400000).toISOString();
+    dbFire(sb.from('todos').delete().lt('deleted_at', cutoff));
+    dbFire(sb.from('pages').delete().lt('deleted_at', cutoff));
+  }
+  function renderTrashCount(){
+    const n = deletedTodos.length + deletedPages.length;
+    const el = $('trashCount'); if(el) el.textContent = n ? '(' + n + ')' : '';
+  }
+  function renderTrash(){
+    renderTrashCount();
+    const box = $('trashBody'); if(!box) return;
+    box.innerHTML = '';
+    const items = [
+      ...deletedPages.map(p=>({ kind:'page', table:'pages', id:p.id, title:p.title || 'Untitled page', at:p.deleted_at, icon:'📝' })),
+      ...deletedTodos.map(t=>({ kind:'task', table:'todos', id:t.id, title:t.text, at:t.deleted_at, icon:'✓' }))
+    ].sort((a,b)=>b.at.localeCompare(a.at));
+    if(!items.length){
+      const e = document.createElement('div'); e.className = 'empty';
+      e.textContent = 'Nothing here. Deleted pages and tasks are kept for ' + TRASH_DAYS + ' days before they are removed for good.';
+      box.appendChild(e); return;
+    }
+    items.forEach(it=>{
+      const row = document.createElement('div'); row.className = 'trash-row';
+      const info = document.createElement('div'); info.className = 'trash-info';
+      const title = document.createElement('div'); title.className = 'trash-title'; title.textContent = it.icon + ' ' + it.title;
+      const left = Math.max(0, TRASH_DAYS - Math.floor((Date.now() - new Date(it.at).getTime())/86400000));
+      const meta = document.createElement('div'); meta.className = 'trash-meta';
+      meta.textContent = (it.kind==='page' ? 'Page' : 'Task') + ' · deleted ' + timeAgo(it.at) + ' · removed for good in ' + left + ' day' + (left===1?'':'s');
+      info.appendChild(title); info.appendChild(meta);
+      const restore = document.createElement('button'); restore.className = 'btn'; restore.textContent = 'Restore';
+      restore.addEventListener('click', ()=>restoreItem(it.table, it.id));
+      const gone = document.createElement('button'); gone.className = 'btn-sm'; gone.textContent = 'Delete forever';
+      gone.addEventListener('click', async ()=>{
+        if(!confirm('Delete "' + it.title + '" forever? This cannot be undone.')) return;
+        const { error } = await sb.from(it.table).delete().eq('id', it.id);
+        if(error){ alert('Could not delete: ' + error.message); return; }
+        await Promise.all([loadTodos(), loadPages()]); renderTrash();
+      });
+      row.appendChild(info); row.appendChild(restore); row.appendChild(gone);
+      box.appendChild(row);
+    });
+  }
+  $('trashBtn').addEventListener('click', ()=>{ $('settingsOverlay').classList.add('hidden'); renderTrash(); $('trashOverlay').classList.remove('hidden'); });
+  $('trashClose').addEventListener('click', ()=>$('trashOverlay').classList.add('hidden'));
+
+  async function fetchAllRows(table){
+    const out = []; const size = 1000;
+    for(let from = 0; ; from += size){
+      const { data, error } = await sb.from(table).select('*').order('id', { ascending:true }).range(from, from + size - 1);
+      if(error) throw error;
+      out.push(...(data||[]));
+      if(!data || data.length < size) break;
+    }
+    return out;
+  }
+  async function exportEverything(){
+    const status = $('exportStatus'); const btn = $('exportBtn');
+    btn.disabled = true; status.textContent = 'Collecting everything…';
+    const tables = ['projects','todo_lists','todos','topics','messages','notes','task_comments','pages','page_comments','page_activity','page_updates'];
+    const out = { exported_at: new Date().toISOString(), exported_by: myName, app_version: APP_VERSION };
+    const errors = {};
+    for(const t of tables){
+      try{ out[t] = await fetchAllRows(t); } catch(e){ out[t] = []; errors[t] = String(e.message || e); }
+    }
+    if(Object.keys(errors).length) out._errors = errors;
+    const blob = new Blob([JSON.stringify(out)], { type:'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'basecamp-backup-' + todayStr() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    const counts = tables.filter(t=>t!=='page_updates').map(t=>out[t].length + ' ' + t.replace('_',' ')).join(', ');
+    status.textContent = Object.keys(errors).length ? 'Saved, but some tables failed: ' + Object.keys(errors).join(', ') : 'Saved: ' + counts + '.';
+    try{ localStorage.setItem('bcjr-last-export', new Date().toISOString()); }catch(e){}
+    btn.disabled = false;
+  }
+  $('exportBtn').addEventListener('click', exportEverything);
+  (function(){ try{ const l = localStorage.getItem('bcjr-last-export'); if(l) $('exportStatus').textContent = 'Last export from this device: ' + timeAgo(l) + '.'; }catch(e){} })();
 
   // ================= SEARCH =================
   $('searchBtn').addEventListener('click', ()=>{
